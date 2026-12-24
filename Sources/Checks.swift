@@ -2,6 +2,7 @@ import Cocoa
 
 // These synthetic events are only inspected here and are never posted.
 func selfTest() {
+    precondition(Bundle.main.url(forResource: "AppIcon", withExtension: "icns") != nil)
     let lang = Bundle.main.preferredLocalizations.first
     precondition(lang == "en" || lang == "zh-Hant")
     let isChinese = lang == "zh-Hant"

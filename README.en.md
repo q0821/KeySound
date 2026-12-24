@@ -1,3 +1,5 @@
+<img src="Artwork/KeySound.png" width="104" alt="KeySound">
+
 # KeySound by q0821
 
 [繁體中文](README.md) · **English**

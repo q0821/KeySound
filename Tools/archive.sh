@@ -15,6 +15,7 @@ out=${ARCHIVE_PATH:-"$PWD/.build/$name-$version.xcarchive"}
 cp -R Sources Info.plist "$stage/"
 cp -R Resources/*.lproj "$stage/Assets/"
 cp Resources/*.deflate "$stage/Assets/"
+./Tools/icon.sh "$stage/Assets/AppIcon.icns"
 cp Resources/CREDITS.txt "$stage/Assets/zh-Hant.lproj/"
 cp LICENSE "$stage/Assets/LICENSE.txt"
 if [[ -f .build/creatures.wav ]]; then

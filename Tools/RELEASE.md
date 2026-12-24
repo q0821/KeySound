@@ -16,7 +16,9 @@ Confirm both languages, the expected sound list and the Hardened Runtime flag in
 
 ### Xcode Organizer
 
-Open the generated `.xcarchive` with Xcode. In Organizer select **Distribute App → Direct Distribution**, choose the intended Apple Developer team and review the Developer ID signing identity. Upload for notarization. Once Apple accepts it, export the notarized app. To check the exported app and create a ZIP, run the command below with the actual export path.
+Open the generated `.xcarchive` in Xcode Organizer. The local archive has no assigned team. Choose **Distribute App → Custom → Direct Distribution → Upload** so Xcode lets you select a team at distribution time. Select the correct personal or organization account, then choose **Manually manage signing** to use an existing Developer ID Application certificate. Check the app name, version, certificate, team and both architectures before uploading.
+
+Wait for Apple to accept the submission. An upload confirmation or an “In Progress” status does not mean the build is notarized. In Organizer, select **Export Notarized App** when available. To check the exported app and create a ZIP, run the command below with the actual export path.
 
 ```sh
 ./Tools/notarize.sh --export "/absolute/path/to/KeySound.app"
