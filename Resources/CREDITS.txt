@@ -1,9 +1,22 @@
-Keyboard sounds from Mechvibes (https://mechvibes.com)
-Copyright (c) Hai Nguyen. Used under CC BY 4.0.
-https://creativecommons.org/licenses/by/4.0/
-Source and audio license: https://github.com/hainguyents13/mechvibes/tree/HEAD/soundpacks
+KeyQuack · 音源與授權
 
-The three keyboard banks are excerpts of the corresponding red, brown and
-blue ABS recordings. Selected hits were converted to mono at 48 kHz, split
-into press and release samples, trimmed, faded and levelled for KeyQuack.
-The license applies to those recordings. No endorsement is implied.
+機械鍵盤實錄 · 紅軸 ABS、茶軸 PBT、青軸 PBT
+Keyboard sounds from Mechvibes (https://mechvibes.com)
+Copyright (c) Hai Nguyen. Creative Commons Attribution 4.0 International (CC BY 4.0).
+https://creativecommons.org/licenses/by/4.0/
+https://github.com/hainguyents13/mechvibes/tree/HEAD/soundpacks/keyboard
+https://github.com/hainguyents13/mechvibes/blob/HEAD/soundpacks/LICENSE
+取自 Cherry MX 鍵盤試打音源。按實體鍵位裁切成按下與放開兩段，轉成 48 kHz 單聲道，調整音量、淡入淡出並無損壓縮。
+
+鋼琴實錄 · Salamander Grand Piano V2
+Alexander Holm · Creative Commons Attribution 3.0 Unported (CC BY 3.0).
+https://creativecommons.org/licenses/by/3.0/
+https://github.com/Tonejs/audio/tree/master/salamander
+https://github.com/Tonejs/audio/blob/master/salamander/README
+選用 Tone.js 提供的 C3 至 C6 共 13 個 MP3 取樣，轉成 24 kHz 單聲道，裁切、調整音量、移調、淡出並無損壓縮。播放時以 48 kHz 混音。
+
+動物叫聲 · 完整下載版
+Generated with ElevenLabs (https://elevenlabs.io)
+狗、貓、鴨子、青蛙的生成音效經挑選、剪輯、調音與混音，整合於免費非商用測試版。未提供獨立音檔或另行散布授權。
+
+以上 CC 授權各自適用於對應音源。列名僅為標示來源，原作者與供應商未為本程式背書。

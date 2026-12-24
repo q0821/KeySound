@@ -8,12 +8,18 @@ app="$stage/KeyQuack.app"
 mkdir -p "$app/Contents/MacOS" .build/cache
 export CLANG_MODULE_CACHE_PATH="$PWD/.build/cache"
 mkdir -p "$app/Contents/Resources"
-cp Resources/*.pcm Resources/CREDITS.txt "$app/Contents/Resources/"
+cp Resources/*.deflate Resources/CREDITS.txt "$app/Contents/Resources/"
 cp Info.plist "$app/Contents/"
 plutil -lint Info.plist
+embedded="$stage/Embedded.swift"
+if [[ -f .build/creatures.wav ]]; then
+  python3 Tools/embed.py .build/creatures.wav "$embedded"
+else
+  echo 'enum Embedded { static let data = "" }' > "$embedded"
+fi
 bins=()
 for arch in ${ARCHS:-$(uname -m)}; do
-  xcrun swiftc -swift-version 5 -O -target "$arch-apple-macos13.0" Sources/*.swift -o ".build/KeyQuack-$arch"
+  xcrun swiftc -swift-version 5 -O -target "$arch-apple-macos13.0" Sources/*.swift "$embedded" -o ".build/KeyQuack-$arch"
   bins+=(".build/KeyQuack-$arch")
 done
 xcrun lipo -create "${bins[@]}" -output "$app/Contents/MacOS/KeyQuack"

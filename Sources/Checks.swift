@@ -1,58 +1,58 @@
 import Cocoa
 
-// No event is posted and no device or permission is needed for these checks.
+// These synthetic events are only inspected here and are never posted.
 func selfTest() {
-    precondition(KeySize(code: 49) == .space && KeySize(code: 76) == .enter)
-    precondition(KeySize(code: 36) == .enter && KeySize(code: 51) == .delete)
-    let event = CGEvent(keyboardEventSource: nil, virtualKey: 0, keyDown: true)!
-    precondition(classify(.keyDown, event) == .normal)
+    precondition(KeySize.codes.count == 78)
+    for (i, code) in KeySize.codes.enumerated() {
+        precondition(KeySize(code: Int64(code)).slot == i)
+    }
+    let event = CGEvent(keyboardEventSource: nil, virtualKey: 51, keyDown: true)!
+    event.flags = []
+    precondition(classify(.keyDown, event) == .backspace)
+    event.flags = .maskSecondaryFn
+    precondition(classify(.keyDown, event) == .delete)
     event.setIntegerValueField(.keyboardEventAutorepeat, value: 1)
     precondition(classify(.keyDown, event) == nil)
+    let shift = CGEvent(keyboardEventSource: nil, virtualKey: 56, keyDown: true)!
+    shift.flags = .maskShift
+    precondition(classify(.flagsChanged, shift)?.modifier == true)
+    shift.flags = []
+    precondition(classify(.flagsChanged, shift) == nil)
+    precondition(Piano.notes.allSatisfy { (48...84).contains($0) })
+    precondition(Array(Piano.notes[62...73]) == Array(60...71))
+    precondition(Piano.notes[0] < Piano.notes[18] && Piano.notes[18] < Piano.notes[3])
     let bank = Bank()
-    var waveforms = Set<[Float]>()
-    for sound in Sound.allCases {
-        for key in [KeySize.normal, .space, .enter, .delete] {
-            let mixer = Mixer()
-            var samples = [Float](repeating: 0, count: 18000)
-            mixer.add(Voice(samples: bank.clip(sound, key, false, variant: 0), gain: 0.42))
-            mixer.render(&samples, frames: 18000)
-            let peak = samples.map(abs).max()!
-            precondition(peak > 0.015 && peak < 1 && samples.suffix(1000).allSatisfy { $0 == 0 })
-            if key == .normal {
-                let rms = sqrt(samples.reduce(0) { $0 + $1 * $1 } / 18000)
-                print(sound.rawValue, "peak", peak, "rms", rms)
-                waveforms.insert(Array(samples.prefix(3840)))
+    for sound in Sound.available {
+        let mixer = Mixer()
+        var samples = [Float](repeating: 0, count: 22000)
+        var functions = Set<[Float]>()
+        for (slot,code) in KeySize.codes.enumerated() {
+            let key = KeySize(code: Int64(code))
+            let down = bank.clip(sound, key, false)
+            let up = bank.clip(sound, key, true)
+            precondition(!down.isEmpty && down.count < 20000)
+            precondition(down.prefix(600).contains { abs($0) > 0.0001 })
+            if !sound.mechanical {
+                precondition(up.isEmpty)
+                if (62...73).contains(slot) { functions.insert(down) }
+            } else {
+                precondition(up.count == 4608 && down.count == 4608)
+                precondition(up.contains { abs($0) > 0.001 })
             }
-            for i in 0..<100 {
-                mixer.add(Voice(samples: bank.clip(sound, key, i % 2 == 0, variant: i), gain: 1))
-            }
-            mixer.render(&samples, frames: 18000)
-            precondition(samples.allSatisfy { $0.isFinite && abs($0) < 1 })
-            mixer.add(Voice(samples: bank.clip(sound, key, false, variant: 0), gain: 0))
-            mixer.render(&samples, frames: 18000)
-            precondition(samples.allSatisfy { $0 == 0 })
+            mixer.add(Voice(samples: down, gain: 1, animal: sound.animal))
+            mixer.render(&samples, frames: 22000)
+            precondition(samples.allSatisfy { $0.isFinite && abs($0)<1 })
+            precondition(samples.suffix(1000).allSatisfy { $0 == 0 })
         }
-    }
-    precondition(waveforms.count == 5)
-    for name in [Sound.red, .brown, .blue] {
-        for i in 0..<7 {
-            let key: KeySize = [.normal, .normal, .normal, .normal, .space, .enter, .delete][i]
-            for up in [false, true] {
-                let hit = bank.clip(name, key, up, variant: i)
-                precondition(hit.count == 3840 && hit.prefix(96).contains { abs($0) > 0.005 })
-            }
+        precondition(bank.clip(sound, .backspace, false) != bank.clip(sound, .delete, false))
+        if !sound.mechanical { precondition(functions.count == 12) }
+        for _ in 0..<100 {
+            mixer.add(Voice(samples: bank.clip(sound,.enter,false),gain:1,animal:sound.animal))
         }
+        mixer.render(&samples, frames: 22000)
+        precondition(samples.allSatisfy { $0.isFinite && abs($0) < 1 })
+        mixer.render(&samples, frames: 22000)
+        precondition(samples.allSatisfy { $0 == 0 })
+        print("PASS", sound.rawValue, "78 positions, key pairs, rapid input, silence")
     }
-    let queue = DispatchQueue(label: "KeyQuack.test", qos: .userInteractive)
-    let start = DispatchTime.now().uptimeNanoseconds
-    event.setIntegerValueField(.keyboardEventAutorepeat, value: 0)
-    for _ in 0..<10000 {
-        if let key = classify(.keyDown, event) {
-            queue.async { _ = bank.clip(.blue, key, false, variant: 0) }
-        }
-    }
-    print("Mean classify + enqueue (ns):", (DispatchTime.now().uptimeNanoseconds - start) / 10000)
-    queue.sync {}
-
-    print("PASS · 5 sounds, 4 key sizes, repeat suppression, overload, silence")
 }

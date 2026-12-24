@@ -7,6 +7,7 @@ final class Model: ObservableObject {
     @Published private(set) var listening = false
     @Published private(set) var failed = false
     @Published private(set) var audioError = false
+    @Published var showCredits = false
     @Published var sound = Sound(rawValue: UserDefaults.standard.string(forKey: "sound") ?? "") ?? .brown {
         didSet { prefs.set(sound.rawValue, forKey: "sound") }
     }
@@ -21,6 +22,7 @@ final class Model: ObservableObject {
     }
     var onChange: (() -> Void)?
     init() {
+        if !Sound.available.contains(sound) { sound = .brown }
         audio.report = { [weak self] failed in
             DispatchQueue.main.async { self?.audioError = failed }
         }
@@ -49,10 +51,16 @@ final class Model: ObservableObject {
     func play(_ key: KeySize, up: Bool = false, preview: Bool = true) {
         audio.play(sound, key: key, up: up, volume: volume, preview: preview)
     }
+    private var previewSlot = 0
+    func previewSmall() {
+        let codes: [Int64] = [0,11,8,2]
+        preview(KeySize(code: codes[previewSlot]))
+        previewSlot = (previewSlot + 1) % 4
+    }
     func preview(_ key: KeySize = .normal) {
         play(key)
         let choice = sound
-        if !choice.animal {
+        if choice.mechanical {
             DispatchQueue.main.asyncAfter(deadline: .now() + 0.078) { [weak self] in
                 if self?.sound == choice { self?.play(key, up: true) }
             }
@@ -75,7 +83,7 @@ struct Panel: View {
                 VStack(alignment: .leading, spacing: 8) {
                     Label(model.failed ? "無法啟動監聽，請重新開啟 App" : "尚未取得輸入監控，只能試聽", systemImage: "exclamationmark.triangle.fill")
                         .foregroundStyle(.orange)
-                    Text("若系統已顯示開啟，請從輸入監控移除舊項目，再加入目前的 KeyQuack。")
+                    Text("授權後請結束並重新開啟。按「顯示 App」可確認要加入的版本。")
                         .fixedSize(horizontal: false, vertical: true)
                     Text("只在本機播放，不記錄輸入內容。").foregroundStyle(.secondary)
                     HStack {
@@ -93,10 +101,15 @@ struct Panel: View {
                     cap(.red, .red, "輕柔")
                     cap(.brown, .brown, "沉穩")
                     cap(.blue, .blue, "清脆")
+                    cap(.piano, .indigo, "琴音")
                 }
-                HStack(spacing: 8) {
-                    cap(.duck, .orange, "嘎嘎")
-                    cap(.frog, .green, "呱呱")
+                if Sound.available.contains(.dog) {
+                    HStack(spacing: 8) {
+                        cap(.dog, .orange, "汪汪")
+                        cap(.cat, .purple, "喵喵")
+                        cap(.duck, .yellow, "嘎嘎")
+                        cap(.frog, .green, "呱呱")
+                    }
                 }
             }
             HStack {
@@ -108,19 +121,51 @@ struct Panel: View {
             if model.audioError { Text("無法播放，請檢查音訊輸出裝置。").foregroundStyle(.red) }
             Divider()
             HStack {
-                Button("試按空白鍵") { model.preview(.space) }
-                Button("試按 Enter") { model.preview(.enter) }
+                Text("按鍵試聽").font(.headline)
                 Spacer()
+                Text("不會輸入或刪除文字").foregroundStyle(.secondary).font(.caption)
+            }
+            HStack {
+                Button("一般鍵") { model.previewSmall() }
+                Button("空白鍵") { model.preview(.space) }
+                Button("Enter") { model.preview(.enter) }
+                Button("Backspace") { model.preview(.backspace) }
+                Button("Del") { model.preview(.delete) }
+            }.controlSize(.small)
+            HStack {
+                Menu("功能鍵") {
+                    ForEach(Array(KeySize.codes[62...73].enumerated()), id: \.offset) { i, code in
+                        Button("F" + String(i+1)) { model.preview(KeySize(code: Int64(code))) }
+                    }
+                    Divider()
+                    ForEach(40..<51, id: \.self) { i in
+                        Button(["Esc","Tab","Shift","Control","Option","Command","Caps Lock","←","→","↓","↑"][i-40]) {
+                            model.preview(KeySize(code: Int64(KeySize.codes[i])))
+                        }
+                    }
+                }.fixedSize()
+                Spacer()
+                Button("音源與授權") { model.showCredits = true }
+                    .sheet(isPresented: $model.showCredits) {
+                        VStack(alignment: .leading, spacing: 12) {
+                            ScrollView {
+                                Text(Bundle.main.url(forResource: "CREDITS", withExtension: "txt")
+                                    .flatMap { try? String(contentsOf: $0, encoding: .utf8) } ?? "查無素材說明")
+                                    .textSelection(.enabled).frame(maxWidth: .infinity, alignment: .leading)
+                            }
+                            Button("完成") { model.showCredits = false }.keyboardShortcut(.defaultAction)
+                        }.padding(20).frame(width: 490, height: 460)
+                    }
                 Button("結束") { NSApp.terminate(nil) }.keyboardShortcut("q")
             }.controlSize(.small)
-        }.padding(20).frame(width: 366)
+        }.padding(20).frame(width: 406)
     }
 
     func cap(_ choice: Sound, _ color: Color, _ subtitle: String) -> some View {
         let selected = choice == model.sound
         return Button {
             model.sound = choice
-            model.preview()
+            model.previewSmall()
         } label: {
             VStack(spacing: 5) {
                 HStack(spacing: 5) {

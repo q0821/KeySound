@@ -20,6 +20,11 @@ final class Mixer {
         _ = pending.withLockIfAvailable { batch in
             for v in batch {
                 if voices.count == limit { voices.removeFirst() }
+                if v.animal {
+                    for i in voices.indices where voices[i].animal && voices[i].fade == 0 {
+                        voices[i].fade = 576
+                    }
+                }
                 voices.append(v)
             }
             batch.removeAll(keepingCapacity: true)
@@ -29,7 +34,12 @@ final class Mixer {
             var voice = voices[i]
             for j in 0..<frames {
                 if voice.finished { break }
-                samples[j] += voice.samples[voice.index] * voice.gain
+                let scale: Float = voice.fade > 0 ? Float(voice.fade)/576 : 1
+                samples[j] += voice.samples[voice.index] * voice.gain * scale
+                if voice.fade > 0 {
+                    voice.fade -= 1
+                    if voice.fade == 0 { voice.index = voice.samples.count; break }
+                }
                 voice.index += 1
             }
             voices[i] = voice
@@ -61,7 +71,7 @@ final class Audio {
         } catch { report?(true) }
     }
     func play(_ sound: Sound, key: KeySize, up: Bool, volume: Double, preview: Bool) {
-        guard volume > 0, !(up && sound.animal) else { return }
+        guard volume > 0, !(up && !sound.mechanical) else { return }
         let time = DispatchTime.now().uptimeNanoseconds
         queue.async {
             let out = self.output
@@ -70,9 +80,9 @@ final class Audio {
             guard out.engine.isRunning else { return }
             // Discard stale strikes after a slow device change. Never play a backlog.
             if !preview && DispatchTime.now().uptimeNanoseconds - time > 45_000_000 { return }
-            let samples = out.bank.clip(sound, key, up, variant: Int.random(in: 0..<4))
+            let samples = out.bank.clip(sound, key, up)
             guard !samples.isEmpty else { self.report?(true); return }
-            out.mixer.add(Voice(samples: samples, gain: Float(volume) * .random(in: 0.9...1)))
+            out.mixer.add(Voice(samples: samples, gain: Float(volume) * .random(in: 0.94...1), animal: sound.animal))
             if !out.active {
                 out.lastPreview = time
                 self.queue.asyncAfter(deadline: .now() + 1) {
