@@ -1,6 +1,6 @@
-KeyQuack · 音源與授權
+KeySound · 音源與授權
 
-下方 MIT 授權僅適用於 KeyQuack 自製程式碼與文件。所有音效另依各自條款處理。
+下方 MIT 授權僅適用於 KeySound 自製程式碼與文件。所有音效另依各自條款處理。
 
 機械鍵盤實錄 · 紅軸 ABS、茶軸 PBT、青軸 PBT
 Keyboard sounds from Mechvibes (https://mechvibes.com)

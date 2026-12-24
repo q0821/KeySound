@@ -1,6 +1,6 @@
-KeyQuack · Credits & Licenses
+KeySound · Credits & Licenses
 
-The MIT license below covers original KeyQuack code and documentation only. All audio is excluded.
+The MIT license below covers original KeySound code and documentation only. All audio is excluded.
 
 Mechanical switches · Red ABS, Brown PBT, Blue PBT
 Keyboard sounds from Mechvibes (https://mechvibes.com)

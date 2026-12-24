@@ -1,21 +1,21 @@
-# KeyQuack
+# KeySound by q0821
 
 [繁體中文](README.md) · **English**
 
 Give your Mac a mechanical keyboard soundtrack. Play a tune on the letter keys, or let a cat complain every time you hit Backspace.
 
-**[Download KeyQuack 1.2.1](https://github.com/q0821/KeyQuack/raw/refs/heads/main/downloads/KeyQuack-1.2.1.zip)** · [Installation and troubleshooting](INSTALL.en.md) · [Audio credits](Resources/en.lproj/CREDITS.txt)
+**[Download KeySound 1.2.2](https://github.com/q0821/KeyQuack/raw/refs/heads/main/downloads/KeySound-1.2.2.zip)** · [Installation and troubleshooting](INSTALL.en.md) · [Audio credits](Resources/en.lproj/CREDITS.txt)
 
 macOS 13 or later · Apple Silicon and Intel · Traditional Chinese and English · Free · Offline
 
-> The eight-sound download is ad hoc signed and has not been notarized by Apple. Version 1.2.1 adds an English interface and license details. macOS may ask for Input Monitoring access again after an update.
+> The eight-sound download is ad hoc signed and has not been notarized by Apple. This project by q0821 was previously called KeyQuack. It is independent of the similarly named Mac App Store app. macOS may ask for Input Monitoring access again after an update.
 
 ## Get started
 
-1. Unzip the download, move **KeyQuack.app** to Applications and open it.
+1. Unzip the download, move **KeySound.app** to Applications and open it.
 2. Click **Brown**, then **Space**. Previewing sounds requires no permissions.
-3. Turn on **Typing sounds**. Click **Open Input Monitoring** and enable **KeyQuack** only. Quit and reopen the app if prompted.
-4. Once you see **Connected**, try typing in a blank TextEdit document. Close the window to keep KeyQuack in the background. Click the keyboard icon in the menu bar to return.
+3. Turn on **Typing sounds**. Click **Open Input Monitoring** and enable **KeySound** only. Quit and reopen the app if prompted.
+4. Once you see **Connected**, try typing in a blank TextEdit document. Close the window to keep KeySound in the background. Click the keyboard icon in the menu bar to return.
 
 Stuck on “Preview only” or silent after updating? See the [installation guide](INSTALL.en.md). To stop listening, switch off **Typing sounds** or click **Quit**.
 
@@ -32,13 +32,13 @@ Stuck on “Preview only” or silent after updating? See the [installation guid
 
 ## Privacy and performance
 
-Input Monitoring lets KeyQuack receive keyboard events while other apps are active. It uses physical key codes, modifier flags and press or release events to select sounds. It never decodes characters, logs keystrokes or sends your input anywhere. Preferences stay on your Mac. No account, microphone or Accessibility permission is required.
+Input Monitoring lets KeySound receive keyboard events while other apps are active. It uses physical key codes, modifier flags and press or release events to select sounds. It never decodes characters, logs keystrokes or sends your input anywhere. Preferences stay on your Mac. No account, microphone or Accessibility permission is required.
 
-KeyQuack preloads sounds and sends playback requests from a listen-only event tap to a background queue. It skips stale requests older than 45 ms and suppresses typing sounds during Secure Input. Setting the volume to zero only mutes playback.
+KeySound preloads sounds and sends playback requests from a listen-only event tap to a background queue. It skips stale requests older than 45 ms and suppresses typing sounds during Secure Input. Setting the volume to zero only mutes playback.
 
 ## Code and audio licenses
 
-**The [MIT License](LICENSE) covers original KeyQuack code and documentation only.** Keep the copyright and license notices when redistributing the software. All audio, including sounds embedded in the download, has separate terms.
+**The [MIT License](LICENSE) covers original KeySound code and documentation only.** Keep the copyright and license notices when redistributing the software. All audio, including sounds embedded in the download, has separate terms.
 
 - Keyboard sounds from [Mechvibes](https://mechvibes.com) · © Hai Nguyen · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). [Recordings](https://github.com/hainguyents13/mechvibes/tree/HEAD/soundpacks/keyboard) were trimmed, paired, resampled, levelled, faded and losslessly compressed.
 - [Salamander Grand Piano V2](https://github.com/Tonejs/audio/tree/master/salamander) · Alexander Holm · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Thirteen samples were trimmed, resampled, transposed, levelled, faded and losslessly compressed.
@@ -54,9 +54,9 @@ Install recent Xcode or Command Line Tools. The public source builds the three m
 git clone https://github.com/q0821/KeyQuack.git
 cd KeyQuack
 ./build.sh
-open .build/KeyQuack.app
+open .build/KeySound.app
 ```
 
-The script builds for your Mac, signs, tests and exports `.build/KeyQuack.zip`. Use `ARCHS="arm64 x86_64" ./build.sh` for a universal build. Set `CODE_SIGN_IDENTITY` if you have a signing identity. Run `.build/KeyQuack.app/Contents/MacOS/KeyQuack --self-test` without Input Monitoring access.
+The script builds for your Mac, signs, tests and exports `.build/KeySound.zip`. Use `ARCHS="arm64 x86_64" ./build.sh` for a universal build. Set `CODE_SIGN_IDENTITY` if you have a signing identity. Run `.build/KeySound.app/Contents/MacOS/KeySound --self-test` without Input Monitoring access.
 
 To include your own licensed animal calls, supply `.build/creatures.wav` before building. Use mono 24 kHz 16-bit PCM with 8 dog, 8 cat, 4 duck and 4 frog clips in that order, each padded to 8,400 frames. Update both localized credit files to match your material.

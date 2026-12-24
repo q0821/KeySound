@@ -74,16 +74,16 @@ struct Panel: View {
         VStack(alignment: .leading, spacing: 15) {
             HStack(spacing: 10) {
                 Image(systemName: "keyboard.fill").font(.title2)
-                Text("KeyQuack").font(.system(size: 20, weight: .bold, design: .rounded))
+                Text("KeySound").font(.system(size: 20, weight: .bold, design: .rounded))
                 Spacer()
                 Toggle(localized("Typing sounds"), isOn: $model.enabled).toggleStyle(.switch)
                     .accessibilityLabel(Text(localized("Typing sounds")))
             }
             if model.enabled && !model.listening {
                 VStack(alignment: .leading, spacing: 8) {
-                    Label(model.failed ? localized("Couldn’t start listening. Quit and reopen KeyQuack.") : localized("Preview only · Input Monitoring required"), systemImage: "exclamationmark.triangle.fill")
+                    Label(model.failed ? localized("Couldn’t start listening. Quit and reopen KeySound.") : localized("Preview only · Input Monitoring required"), systemImage: "exclamationmark.triangle.fill")
                         .foregroundStyle(.orange).fixedSize(horizontal: false, vertical: true)
-                    Text(localized("After granting access, quit and reopen KeyQuack. Use “Show App” to find the correct copy in Finder."))
+                    Text(localized("After granting access, quit and reopen KeySound. Use “Show App” to find the correct copy in Finder."))
                         .fixedSize(horizontal: false, vertical: true)
                     Text(localized("Sounds play locally. Keystrokes are never saved.")).foregroundStyle(.secondary)
                     HStack {

@@ -19,17 +19,17 @@ Confirm both languages, the expected sound list and the Hardened Runtime flag in
 Open the generated `.xcarchive` with Xcode. In Organizer select **Distribute App → Direct Distribution**, choose the intended Apple Developer team and review the Developer ID signing identity. Upload for notarization. Once Apple accepts it, export the notarized app. To check the exported app and create a ZIP, run the command below with the actual export path.
 
 ```sh
-./Tools/notarize.sh --export "/absolute/path/to/KeyQuack.app"
+./Tools/notarize.sh --export "/absolute/path/to/KeySound.app"
 ```
 
 ### Developer ID and notarytool
 
-Use a valid **Developer ID Application** identity with its private key in the login keychain, plus a notarytool keychain profile for the same team. To create a profile, run `xcrun notarytool store-credentials "KeyQuack"` and follow its interactive prompts. Never paste credentials into a script, GitHub or a chat.
+Use a valid **Developer ID Application** identity with its private key in the login keychain, plus a notarytool keychain profile for the same team. To create a profile, run `xcrun notarytool store-credentials "KeySound"` and follow its interactive prompts. Never paste credentials into a script, GitHub or a chat.
 
 ```sh
 security find-identity -v -p codesigning
 export CODE_SIGN_IDENTITY="Developer ID Application: Your Name (TEAMID)"
-export NOTARY_PROFILE="KeyQuack"
+export NOTARY_PROFILE="KeySound"
 ./Tools/notarize.sh --submit
 ```
 

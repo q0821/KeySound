@@ -1,7 +1,7 @@
 "Typing sounds" = "打字音效";
-"Couldn’t start listening. Quit and reopen KeyQuack." = "無法啟動監聽，請重新開啟 App";
+"Couldn’t start listening. Quit and reopen KeySound." = "無法啟動監聽，請重新開啟 App";
 "Preview only · Input Monitoring required" = "尚未取得輸入監控，只能試聽";
-"After granting access, quit and reopen KeyQuack. Use “Show App” to find the correct copy in Finder." = "授權後請結束並重新開啟。按「顯示 App」可確認要加入的版本。";
+"After granting access, quit and reopen KeySound. Use “Show App” to find the correct copy in Finder." = "授權後請結束並重新開啟。按「顯示 App」可確認要加入的版本。";
 "Sounds play locally. Keystrokes are never saved." = "只在本機播放，不記錄輸入內容。";
 "Open Input Monitoring" = "開啟輸入監控設定";
 "Check Again" = "重新檢查";
@@ -37,6 +37,6 @@
 "Done" = "完成";
 "Quit" = "結束";
 "Close Window" = "關閉視窗";
-"Quit KeyQuack" = "結束 KeyQuack";
-"KeyQuack · Typing sounds on" = "KeyQuack · 打字音效已開啟";
-"KeyQuack · Typing sounds off" = "KeyQuack · 打字音效已關閉";
+"Quit KeySound" = "結束 KeySound";
+"KeySound · Typing sounds on" = "KeySound · 打字音效已開啟";
+"KeySound · Typing sounds off" = "KeySound · 打字音效已關閉";

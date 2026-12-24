@@ -8,7 +8,7 @@ final class Delegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         controller.sizingOptions = [.preferredContentSize, .intrinsicContentSize]
         let w = NSWindow(contentViewController: controller)
         w.styleMask = [.titled, .closable, .miniaturizable]
-        w.title = "KeyQuack  " + (Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "")
+        w.title = "KeySound  " + (Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "")
         w.isReleasedWhenClosed = false
         w.collectionBehavior = [.moveToActiveSpace]
         w.delegate = self
@@ -28,18 +28,18 @@ final class Delegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     private func installMenu() {
         let menu = NSMenu()
         let app = NSMenu()
-        let root = menu.addItem(withTitle: "KeyQuack", action: nil, keyEquivalent: "")
+        let root = menu.addItem(withTitle: "KeySound", action: nil, keyEquivalent: "")
         root.submenu = app
         app.addItem(withTitle: localized("Close Window"), action: #selector(NSWindow.performClose(_:)), keyEquivalent: "w")
         app.addItem(.separator())
-        app.addItem(withTitle: localized("Quit KeyQuack"), action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        app.addItem(withTitle: localized("Quit KeySound"), action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         NSApp.mainMenu = menu
     }
 
     private func updateIcon() {
         let symbol = model.listening ? "keyboard.fill" : "keyboard"
-        item.button?.image = NSImage(systemSymbolName: symbol, accessibilityDescription: "KeyQuack")
-        item.button?.toolTip = model.listening ? localized("KeyQuack · Typing sounds on") : localized("KeyQuack · Typing sounds off")
+        item.button?.image = NSImage(systemSymbolName: symbol, accessibilityDescription: "KeySound")
+        item.button?.toolTip = model.listening ? localized("KeySound · Typing sounds on") : localized("KeySound · Typing sounds off")
         // Never poll TCC. Only refresh after user action or returning from Settings.
     }
     func applicationDidBecomeActive(_ notification: Notification) {

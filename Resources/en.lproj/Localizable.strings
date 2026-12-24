@@ -1,7 +1,7 @@
 "Typing sounds" = "Typing sounds";
-"Couldn’t start listening. Quit and reopen KeyQuack." = "Couldn’t start listening. Quit and reopen KeyQuack.";
+"Couldn’t start listening. Quit and reopen KeySound." = "Couldn’t start listening. Quit and reopen KeySound.";
 "Preview only · Input Monitoring required" = "Preview only · Input Monitoring required";
-"After granting access, quit and reopen KeyQuack. Use “Show App” to find the correct copy in Finder." = "After granting access, quit and reopen KeyQuack. Use “Show App” to find the correct copy in Finder.";
+"After granting access, quit and reopen KeySound. Use “Show App” to find the correct copy in Finder." = "After granting access, quit and reopen KeySound. Use “Show App” to find the correct copy in Finder.";
 "Sounds play locally. Keystrokes are never saved." = "Sounds play locally. Keystrokes are never saved.";
 "Open Input Monitoring" = "Open Input Monitoring";
 "Check Again" = "Check Again";
@@ -37,6 +37,6 @@
 "Done" = "Done";
 "Quit" = "Quit";
 "Close Window" = "Close Window";
-"Quit KeyQuack" = "Quit KeyQuack";
-"KeyQuack · Typing sounds on" = "KeyQuack · Typing sounds on";
-"KeyQuack · Typing sounds off" = "KeyQuack · Typing sounds off";
+"Quit KeySound" = "Quit KeySound";
+"KeySound · Typing sounds on" = "KeySound · Typing sounds on";
+"KeySound · Typing sounds off" = "KeySound · Typing sounds off";

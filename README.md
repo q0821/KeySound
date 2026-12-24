@@ -1,21 +1,21 @@
-# KeyQuack
+# KeySound by q0821
 
 **繁體中文** · [English](README.en.md)
 
-讓 Mac 打字時有機械鍵盤的喀噠聲。也可以把字母鍵當鋼琴彈，或讓貓咪在你按錯字、按下退格鍵時抗議。
+KeySound，唸起來有點像台語的「去爽」。打開它，讓 Mac 打字時有機械鍵盤的喀噠聲。也可以把字母鍵當鋼琴彈，或讓貓咪在你按錯字、按下退格鍵時抗議。
 
-**[下載 KeyQuack 1.2.1](https://github.com/q0821/KeyQuack/raw/refs/heads/main/downloads/KeyQuack-1.2.1.zip)**　·　[安裝與疑難排解](INSTALL.md)　·　[音源與授權](Resources/CREDITS.txt)
+**[下載 KeySound 1.2.2](https://github.com/q0821/KeyQuack/raw/refs/heads/main/downloads/KeySound-1.2.2.zip)**　·　[安裝與疑難排解](INSTALL.md)　·　[音源與授權](Resources/CREDITS.txt)
 
 macOS 13 以上 · Apple Silicon 與 Intel · 繁體中文、English · 免費 · 離線使用
 
-> 下載版有八種音效，採本機簽章，未經 Apple 公證。若已在使用 1.2.0，這次更新新增英文介面與授權說明。升級後 macOS 可能要求重新授權。
+> 下載版有八種音效，採本機簽章，未經 Apple 公證。本專案原名 KeyQuack，由 q0821 維護，與 Mac App Store 上同名產品無關。升級後 macOS 可能要求重新授權。
 
 ## 第一次使用
 
-1. 解壓縮，把 **KeyQuack.app** 拖到「應用程式」後開啟。
+1. 解壓縮，把 **KeySound.app** 拖到「應用程式」後開啟。
 2. 先點「茶軸」和「空白鍵」試聽，這一步不需要輸入監控。
-3. 打開右上角「打字音效」，按「開啟輸入監控設定」，只允許 **KeyQuack**。依提示結束並重開。
-4. 看到 **已連線** 後，在「文字編輯」的空白文件打幾個字。關閉 KeyQuack 視窗後音效會繼續播放，點選單列的鍵盤圖示就能叫回視窗。
+3. 打開右上角「打字音效」，按「開啟輸入監控設定」，只允許 **KeySound**。依提示結束並重開。
+4. 看到 **已連線** 後，在「文字編輯」的空白文件打幾個字。關閉 KeySound 視窗後音效會繼續播放，點選單列的鍵盤圖示就能叫回視窗。
 
 卡在「只能試聽」或更新後沒聲音？請看[安裝教學](INSTALL.md)。想停止監聽，關掉「打字音效」或按「結束」即可。
 
@@ -32,13 +32,13 @@ macOS 13 以上 · Apple Silicon 與 Intel · 繁體中文、English · 免費 �
 
 ## 隱私與效能
 
-輸入監控讓 KeyQuack 能在其他 App 使用中接收鍵盤事件。它依實體鍵碼、按下或放開、修飾鍵狀態挑選音效，不解析字元、不儲存按鍵歷史，也不傳送輸入內容。偏好設定只保存在本機。無需帳號、麥克風或輔助使用權限。
+輸入監控讓 KeySound 能在其他 App 使用中接收鍵盤事件。它依實體鍵碼、按下或放開、修飾鍵狀態挑選音效，不解析字元、不儲存按鍵歷史，也不傳送輸入內容。偏好設定只保存在本機。無需帳號、麥克風或輔助使用權限。
 
 啟用時預載音效，透過唯讀監聽把播放工作交給背景佇列。超過 45 毫秒的過期播放請求會被略過。系統啟用安全輸入時暫停觸發音效。音量歸零只會靜音。
 
 ## 程式碼與音源授權
 
-**[MIT](LICENSE) 只適用於 KeyQuack 自製程式碼與文件。** 散布程式碼時請保留著作權及授權聲明。音效另依下列條款處理，包含下載版中內嵌的音效。
+**[MIT](LICENSE) 只適用於 KeySound 自製程式碼與文件。** 散布程式碼時請保留著作權及授權聲明。音效另依下列條款處理，包含下載版中內嵌的音效。
 
 - Keyboard sounds from [Mechvibes](https://mechvibes.com) · © Hai Nguyen · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。[鍵盤錄音](https://github.com/hainguyents13/mechvibes/tree/HEAD/soundpacks/keyboard)經裁切、配對、重取樣、調整音量、淡入淡出與無損壓縮。
 - [Salamander Grand Piano V2](https://github.com/Tonejs/audio/tree/master/salamander) · Alexander Holm · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)。13 個取樣經裁切、重取樣、移調、調整音量、淡出與無損壓縮。
@@ -54,9 +54,9 @@ App 內的「音源與授權」列出[完整來源與修改說明](Resources/CRE
 git clone https://github.com/q0821/KeyQuack.git
 cd KeyQuack
 ./build.sh
-open .build/KeyQuack.app
+open .build/KeySound.app
 ```
 
-腳本會編譯本機架構、簽章、執行自測並產生 `.build/KeyQuack.zip`。通用版用 `ARCHS="arm64 x86_64" ./build.sh`。如有簽署身分可設定 `CODE_SIGN_IDENTITY`。執行 `.build/KeyQuack.app/Contents/MacOS/KeyQuack --self-test` 可在無輸入監控權限下重跑測試。
+腳本會編譯本機架構、簽章、執行自測並產生 `.build/KeySound.zip`。通用版用 `ARCHS="arm64 x86_64" ./build.sh`。如有簽署身分可設定 `CODE_SIGN_IDENTITY`。執行 `.build/KeySound.app/Contents/MacOS/KeySound --self-test` 可在無輸入監控權限下重跑測試。
 
 若要加入自己的動物音效，請在編譯前提供有使用權的 `.build/creatures.wav`（24 kHz 單聲道、16-bit PCM）。依狗、貓、鴨、蛙順序排入 8、8、4、4 段，每段 8400 幀，用靜音補齊。請同步更新兩種語言的授權說明。
