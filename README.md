@@ -10,7 +10,7 @@
 
 這個免費的 Mac 選單列小工具也能讓鴨子和青蛙陪你打字，或把 A、S、D、F、G 變成鋼琴鍵。想聽機械鍵盤的喀噠聲，還有紅軸、茶軸和青軸實錄。
 
-**[下載 KeySound 1.2.3](https://github.com/q0821/KeyQuack/raw/refs/heads/main/downloads/KeySound-1.2.3.zip)**　·　[安裝與疑難排解](INSTALL.md)　·　[音源與授權](Resources/CREDITS.txt)
+**[下載 KeySound 1.2.3](https://github.com/q0821/KeySound/raw/refs/heads/main/downloads/KeySound-1.2.3.zip)**　·　[安裝與疑難排解](INSTALL.md)　·　[音源與授權](Resources/CREDITS.txt)
 
 macOS 13 以上 · Apple Silicon 與 Intel · 繁體中文、English · 免費 · 離線使用
 
@@ -57,8 +57,8 @@ App 內的「音源與授權」列出[完整來源與修改說明](Resources/CRE
 安裝近期的 Xcode 或 Command Line Tools 後執行以下指令。公開原始碼預設會編出三種機械軸與鋼琴，無須下載額外套件。
 
 ```sh
-git clone https://github.com/q0821/KeyQuack.git
-cd KeyQuack
+git clone https://github.com/q0821/KeySound.git
+cd KeySound
 ./build.sh
 open .build/KeySound.app
 ```

@@ -8,7 +8,7 @@ For Apple Silicon and Intel Macs running macOS 13 or later. You can preview soun
 
 ## 1. Download and install
 
-1. Download [KeySound-1.2.3.zip](https://github.com/q0821/KeyQuack/raw/refs/heads/main/downloads/KeySound-1.2.3.zip). GitHub’s **Code → Download ZIP** contains the source tree.
+1. Download [KeySound-1.2.3.zip](https://github.com/q0821/KeySound/raw/refs/heads/main/downloads/KeySound-1.2.3.zip). GitHub’s **Code → Download ZIP** contains the source tree.
 2. If an older copy is running, click the keyboard icon in the menu bar and choose **Quit**. Keep the previous ZIP as a backup if needed. Avoid running two copies.
 3. Double-click the ZIP and drag **KeySound.app** into **Applications** in Finder. Open it there and check that the title reads **KeySound 1.2.3**.
 

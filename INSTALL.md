@@ -8,7 +8,7 @@
 
 ## 1. 下載並放到固定位置
 
-1. 從本專案下載 [KeySound-1.2.3.zip](https://github.com/q0821/KeyQuack/raw/refs/heads/main/downloads/KeySound-1.2.3.zip)。GitHub「Code → Download ZIP」提供的是原始碼。
+1. 從本專案下載 [KeySound-1.2.3.zip](https://github.com/q0821/KeySound/raw/refs/heads/main/downloads/KeySound-1.2.3.zip)。GitHub「Code → Download ZIP」提供的是原始碼。
 2. 若已在使用舊版，從選單列的鍵盤圖示打開視窗，按「結束」。想保留舊版時，先備份舊的 ZIP，避免同時執行兩份 App。
 3. 連按兩下 ZIP，把 **KeySound.app** 拖進 Finder 的「應用程式」。從該位置開啟，確認視窗標題為 **KeySound 1.2.3**。
 
