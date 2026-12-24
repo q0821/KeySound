@@ -2,7 +2,11 @@
 
 [繁體中文](README.md) · **English**
 
-Give your Mac a mechanical keyboard soundtrack. Play a tune on the letter keys, or let a cat complain every time you hit Backspace.
+**KeySound. Type for the fun of it.**
+
+Tap a letter and a little dog yaps. Hit Space and a bigger dog answers. Switch to Cat and hear a complaint every time you hit Backspace.
+
+This free Mac menu bar app also lets you type along with ducks and frogs, play piano on A, S, D, F and G, or enjoy the recorded clicks of Red, Brown and Blue switches.
 
 **[Download KeySound 1.2.2](https://github.com/q0821/KeyQuack/raw/refs/heads/main/downloads/KeySound-1.2.2.zip)** · [Installation and troubleshooting](INSTALL.en.md) · [Audio credits](Resources/en.lproj/CREDITS.txt)
 
@@ -13,7 +17,7 @@ macOS 13 or later · Apple Silicon and Intel · Traditional Chinese and English 
 ## Get started
 
 1. Unzip the download, move **KeySound.app** to Applications and open it.
-2. Click **Brown**, then **Space**. Previewing sounds requires no permissions.
+2. Choose **Dog**, then compare **Letter** and **Space** to hear both dogs. Previews require no permissions.
 3. Turn on **Typing sounds**. Click **Open Input Monitoring** and enable **KeySound** only. Quit and reopen the app if prompted.
 4. Once you see **Connected**, try typing in a blank TextEdit document. Close the window to keep KeySound in the background. Click the keyboard icon in the menu bar to return.
 
@@ -23,12 +27,12 @@ Stuck on “Preview only” or silent after updating? See the [installation guid
 
 | Sound | Try this |
 | --- | --- |
-| Red, Brown, Blue | Soft, warm or clicky. Each switch has 78 recorded press and release pairs. Slowly press and release Space to hear both. |
-| Piano | Play A, S, D, F, G. Each letter row rises from left to right. Space plays C3 and Enter plays G3. Standard F1–F12 events play C4 through B4 in semitones. |
 | Dog, Cat | Eight calls each. Compare letters with larger keys, then try Backspace (⌫) and forward delete (Fn + ⌫) for different reactions. |
 | Duck, Frog | Four calls each, with variations in speed, pitch and duration. During fast typing the previous animal call fades out over 12 ms. |
+| Piano | Play A, S, D, F, G. Each letter row rises from left to right. Space plays C3 and Enter plays G3. Standard F1–F12 events play C4 through B4 in semitones. |
+| Red, Brown, Blue | Soft, warm or clicky. Each switch has 78 recorded press and release pairs. Slowly press and release Space to hear both. |
 
-**Preview keys** never enters or deletes text. If the top row controls brightness or volume, use **Function Keys** to preview the notes. Holding a key skips auto-repeat.
+The **Preview keys** buttons never enter or delete text. If the top row controls brightness or volume, use **Function Keys** to preview the notes. Holding a key skips auto-repeat.
 
 ## Privacy and performance
 
