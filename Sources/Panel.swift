@@ -108,7 +108,7 @@ struct Panel: View {
                 Spacer()
                 Button("結束") { NSApp.terminate(nil) }.keyboardShortcut("q")
             }.controlSize(.small)
-        }.padding(18).frame(width: 326)
+        }.padding(20).frame(width: 366)
     }
 
     func cap(_ choice: Sound, _ color: Color, _ subtitle: String) -> some View {

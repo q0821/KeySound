@@ -4,18 +4,18 @@
 
 免費的 macOS 選單列小工具。沒有帳號、廣告、付費解鎖或網路連線。保留原本的輸入法，也不會改動送到其他 App 的按鍵。
 
-[下載 KeyQuack 1.1.0 通用測試版](https://github.com/q0821/KeyQuack/raw/refs/heads/main/downloads/KeyQuack-1.1.0.zip) · Apple Silicon 與 Intel
+[下載 KeyQuack 1.1.1 通用測試版](https://github.com/q0821/KeyQuack/raw/refs/heads/main/downloads/KeyQuack-1.1.1.zip) · Apple Silicon 與 Intel
 
 更新前請先結束舊版。下載版採用本機簽章，尚未公證。若系統阻擋，請參考下方自行編譯說明。
 
-SHA-256 `53195d77c2686f2b242f12941959407ad30c39e8cde0c3b5ad9744ff4c540500`
+SHA-256 `c68a7e412ac81d9e69887b202ddeaea7a63585f3c25a18fc8e6f26c644b0c491`
 
 ## 開始使用
 
-1. 在 macOS 13 以上開啟 KeyQuack.app，點選單列的鍵盤圖示。
+1. 解壓縮 ZIP，在 macOS 13 以上開啟 KeyQuack.app。啟動時會直接顯示設定視窗。
 2. 點音效就能試聽。試試空白鍵與 Enter，兩者的聲音也不同。
 3. 打開右上角的「打字音效」開關，按「開啟輸入監控設定」。到「系統設定 → 隱私權與安全性 → 輸入監控」允許 KeyQuack。若系統要求，請結束並重新開啟。
-4. 切回慣用的 App 打字。想安靜時關掉開關，或按「結束」。
+4. 關閉視窗後仍會在背景執行。點選單列的鍵盤圖示或再次開啟 App，都可以叫回視窗。按「結束」才會完全退出。
 
 建議先把 App 放到固定位置再授權。重新編譯或更換版本後，系統可能要求重新授權。
 
