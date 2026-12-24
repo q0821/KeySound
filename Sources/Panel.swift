@@ -2,7 +2,7 @@ import SwiftUI
 
 final class Model: ObservableObject {
     private let keys = Keys()
-    private lazy var audio = Audio()
+    private let audio = Audio()
     private let prefs = UserDefaults.standard
     @Published private(set) var listening = false
     @Published private(set) var failed = false
@@ -21,12 +21,17 @@ final class Model: ObservableObject {
     }
     var onChange: (() -> Void)?
     init() {
-        keys.strike = { [weak self] key, up in self?.play(key, up: up) }
+        audio.report = { [weak self] failed in
+            DispatchQueue.main.async { self?.audioError = failed }
+        }
+        keys.strike = { [weak self] key, up in self?.play(key, up: up, preview: false) }
     }
     func refresh() {
         let allowed = enabled && CGPreflightListenEventAccess()
         if !allowed { keys.stop() }
-        listening = allowed && keys.start()
+        let next = allowed && keys.start()
+        if next != listening { audio.setActive(next) }
+        listening = next
         failed = allowed && !listening
         onChange?()
     }
@@ -40,11 +45,8 @@ final class Model: ObservableObject {
         }
         refresh()
     }
-    func play(_ key: KeySize, up: Bool = false) {
-        do {
-            try audio.play(sound, key: key, up: up, volume: volume)
-            if audioError { audioError = false }
-        } catch { audioError = true }
+    func play(_ key: KeySize, up: Bool = false, preview: Bool = true) {
+        audio.play(sound, key: key, up: up, volume: volume, preview: preview)
     }
     func preview(_ key: KeySize = .normal) {
         play(key)

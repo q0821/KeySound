@@ -1,0 +1,9 @@
+Keyboard sounds from Mechvibes (https://mechvibes.com)
+Copyright (c) Hai Nguyen. Used under CC BY 4.0.
+https://creativecommons.org/licenses/by/4.0/
+Source and audio license: https://github.com/hainguyents13/mechvibes/tree/HEAD/soundpacks
+
+The three keyboard banks are excerpts of the corresponding red, brown and
+blue ABS recordings. Selected hits were converted to mono at 48 kHz, split
+into press and release samples, trimmed, faded and levelled for KeyQuack.
+The license applies to those recordings. No endorsement is implied.

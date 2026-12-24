@@ -24,14 +24,6 @@ enum KeySize {
         default: self = .normal
         }
     }
-    var tuning: Double {
-        switch self {
-        case .normal: return 1
-        case .space: return 0.76
-        case .enter: return 0.86
-        case .delete: return 1.13
-        }
-    }
 }
 
 // A second-order resonator. Its coefficients are prepared outside the render callback.
@@ -39,8 +31,8 @@ private struct Mode {
     let a, b, gain: Double
     var y1 = 0.0, y2 = 0.0
     init(_ hz: Double, _ decay: Double, _ gain: Double) {
-        let r = exp(-1 / (Voice.rate * decay))
-        let w = 2 * Double.pi * hz / Voice.rate
+        let r = exp(-1 / (Animal.rate * decay))
+        let w = 2 * Double.pi * hz / Animal.rate
         a = 2 * r * cos(w)
         b = -r * r
         self.gain = gain * sin(w)
@@ -53,45 +45,28 @@ private struct Mode {
     }
 }
 
-struct Voice {
+private struct Animal {
     static let rate = 48000.0
     let sound: Sound
     private let pitch, level: Double
-    private let duration, secondHit: Int
+    private let duration: Int
     private var body, shell, stem, spring: Mode
-    private var tick = 0, phase = 0.0, puff = 0.0
+    private var tick = 0, phase = 0.0
     private var seed: UInt32
     var finished: Bool { tick >= duration }
 
-    init(_ sound: Sound, key: KeySize, up: Bool, tuning: Double, gain: Double, seed: UInt32) {
+    init(_ sound: Sound, key: KeySize, tuning: Double) {
         self.sound = sound
-        self.seed = seed
-        let p = key.tuning * tuning * (up ? 1.23 : 1)
+        seed = 11977
+        let p = tuning * (key == .space ? 0.79 : key == .delete ? 1.1 : 1.0)
         pitch = p
-        let d: Double
-        switch sound {
-        case .red: d = 0.079
-        case .brown: d = 0.085
-        case .blue: d = 0.092
-        case .duck: d = key == .enter ? 0.26 : 0.145
-        case .frog: d = key == .enter ? 0.31 : 0.181
-        }
-        duration = Int(Self.rate * d)
-        secondHit = Int(Self.rate * (sound == .blue ? 0.011 : 0.005))
-        level = gain * (up ? 0.39 : 1) * (key == .space ? 1.1 : 1)
-        if sound.animal {
-            let f = (sound == .duck ? 1040.0 : 510.0) * p
-            body = Mode(f, 0.0014, 0.38)
-            shell = Mode(f * 1.57, 0.0012, 0.28)
-            stem = Mode(f * 2.42, 0.0008, 0.18)
-            spring = Mode(f * 0.62, 0.001, 0.13)
-        } else {
-            let f = (sound == .red ? 465.0 : sound == .brown ? 610 : 795) * p
-            body = Mode(f, 0.009, 0.62)
-            shell = Mode(1.73 * f, 0.006, 0.43)
-            stem = Mode(3.24 * f, 0.0036, 0.33)
-            spring = Mode(4260 * p, 0.0022, sound == .blue ? 0.69 : 0.14)
-        }
+        duration = Int(Self.rate * (key == .enter ? 0.235 : sound == .duck ? 0.115 : 0.155))
+        level = 0.75
+        let f = (sound == .duck ? 1040.0 : 510.0) * p
+        body = Mode(f, 0.0014, 0.38)
+        shell = Mode(f * 1.57, 0.0012, 0.28)
+        stem = Mode(f * 2.42, 0.0008, 0.18)
+        spring = Mode(f * 0.62, 0.001, 0.13)
     }
 
     mutating func next() -> Double {
@@ -100,29 +75,62 @@ struct Voice {
         seed = seed &* 1664525 &+ 1013904223
         let noise = Double(Int32(bitPattern: seed)) / 2147483648
         let end = min(1, Double(duration - tick) / 260)
-        if sound.animal {
-            let x = Double(tick) / Double(duration)
-            let duck = sound == .duck
-            let bend = duck ? (1.0 + 0.32 * sin(5.4 * x) - 0.23 * x) : (1.32 - 0.65 * x)
-            phase += pitch * (duck ? 295.0 : 113.0) * bend * (1 + 0.06 * noise) / Self.rate
-            if phase >= 1 { phase -= 1 }
-            let buzz = max(0, 1 - phase * 8) + noise * 0.047
-            let pulse = duck ? 1.0 : 0.59 + 0.41 * sin(x * 48)
-            let env = min(1, x * 18) * min(1, (1 - x) * 3.3) * pulse
-            let v = body.step(buzz) + shell.step(buzz) + stem.step(buzz) + spring.step(buzz)
-            return level * end * env * v * (duck ? 0.105 : 0.117)
-        }
-        let hit: Double
-        if tick == 0 {
-            hit = sound == .blue ? 0.63 : 1
-        } else if tick == secondHit {
-            hit = sound == .blue ? 1 : sound == .brown ? 0.52 : 0.13
-        } else {
-            hit = 0
-        }
-        puff = puff * 0.982 + hit
-        let force = hit + noise * puff * (sound == .red ? 0.074 : 0.15)
-        let v = body.step(force) + shell.step(force) + stem.step(force) + spring.step(force)
-        return level * end * (v + noise * puff * 0.18) * 0.54
+        let x = Double(tick) / Double(duration)
+        let duck = sound == .duck
+        let bend = duck ? (1.0 + 0.32 * sin(5.4 * x) - 0.23 * x) : (1.32 - 0.65 * x)
+        phase += pitch * (duck ? 295.0 : 113.0) * bend * (1 + 0.06 * noise) / Self.rate
+        if phase >= 1 { phase -= 1 }
+        let buzz = max(0, 1 - phase * 8) + noise * 0.047
+        let pulse = duck ? 1.0 : 0.59 + 0.41 * sin(x * 48)
+        let env = min(1, x * 18) * min(1, (1 - x) * 3.3) * pulse
+        let v = body.step(buzz) + shell.step(buzz) + stem.step(buzz) + spring.step(buzz)
+        return level * end * env * v * (duck ? 0.105 : 0.117)
     }
+}
+
+// Each PCM bank stores 7 pairs of 80 ms mono signed 16-bit samples.
+// Keep all buffers alive for the lifetime of the mixer.
+final class Bank {
+    private var clips = [Sound: [[Float]]]()
+    init() {
+        for sound in Sound.allCases {
+            if sound.animal {
+                clips[sound] = [KeySize.normal, .normal, .normal, .normal, .space, .enter, .delete]
+                    .enumerated().map { i, key in
+                        var animal = Animal(sound, key: key, tuning: [0.91, 0.97, 1.04, 1.1, 1, 1, 1][i])
+                        var clip = [Float]()
+                        while !animal.finished { clip.append(Float(animal.next())) }
+                        return clip
+                    }
+            } else {
+                guard let url = Bundle.main.url(forResource: sound.rawValue, withExtension: "pcm"),
+                      let data = try? Data(contentsOf: url), data.count == 14 * 3840 * 2 else { continue }
+                clips[sound] = data.withUnsafeBytes { bytes in
+                    let pcm = bytes.bindMemory(to: Int16.self)
+                    return (0..<14).map { i in
+                        pcm[(i * 3840)..<((i + 1) * 3840)].map { Float($0) / 32768 }
+                    }
+                }
+            }
+        }
+    }
+
+    func clip(_ sound: Sound, _ key: KeySize, _ up: Bool, variant: Int) -> [Float] {
+        let index: Int
+        switch key {
+        case .normal: index = variant % 4
+        case .space: index = 4
+        case .enter: index = 5
+        case .delete: index = 6
+        }
+        let slot = sound.animal ? index : index * 2 + (up ? 1 : 0)
+        return clips[sound]?[slot] ?? []
+    }
+}
+
+struct Voice {
+    let samples: [Float]
+    let gain: Float
+    var index = 0
+    var finished: Bool { index >= samples.count }
 }

@@ -1,5 +1,5 @@
 import Cocoa
-import Carbon
+
 
 // Never look up characters or keep any input history.
 func classify(_ type: CGEventType, _ event: CGEvent) -> KeySize? {
@@ -24,7 +24,7 @@ final class Keys {
                 let owner = Unmanaged<Keys>.fromOpaque(ptr).takeUnretainedValue()
                 if type == .tapDisabledByTimeout, let tap = owner.tap {
                     CGEvent.tapEnable(tap: tap, enable: true)
-                } else if !IsSecureEventInputEnabled(), let size = classify(type, event) {
+                } else if let size = classify(type, event) {
                     owner.strike?(size, type == .keyUp)
                 }
                 return Unmanaged.passUnretained(event)

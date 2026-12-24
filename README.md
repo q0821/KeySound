@@ -4,6 +4,12 @@
 
 免費的 macOS 選單列小工具。沒有帳號、廣告、付費解鎖或網路連線。保留原本的輸入法，也不會改動送到其他 App 的按鍵。
 
+[下載 KeyQuack 1.1.0 通用測試版](https://github.com/q0821/KeyQuack/raw/refs/heads/main/downloads/KeyQuack-1.1.0.zip) · Apple Silicon 與 Intel
+
+更新前請先結束舊版。下載版採用本機簽章，尚未公證。若系統阻擋，請參考下方自行編譯說明。
+
+SHA-256 `53195d77c2686f2b242f12941959407ad30c39e8cde0c3b5ad9744ff4c540500`
+
 ## 開始使用
 
 1. 在 macOS 13 以上開啟 KeyQuack.app，點選單列的鍵盤圖示。
@@ -23,7 +29,13 @@
 | 鴨子 | 每按一下嘎一聲，Enter 拖長音 |
 | 青蛙 | 低沉的呱聲，Enter 叫久一點 |
 
-所有音色由程式即時計算，沒有使用鍵盤實錄。機械軸在按下與放開時各響一次。按住按鍵時會略過系統自動連發。單獨按下 Shift、Command 等修飾鍵不會發聲。藍牙耳機可能帶來延遲。
+機械軸使用實錄。一般鍵會從四個聲音中選取，空白鍵、Enter 和刪除鍵另有獨立錄音。鴨子和青蛙是合成音。機械軸在按下與放開時各響一次。按住按鍵時會略過系統自動連發。單獨按下 Shift、Command 等修飾鍵不會發聲。藍牙耳機可能帶來延遲。
+
+## 播放與效能
+
+啟用後會預載所有聲音並保持音訊引擎運作，避免停頓後第一個按鍵要等待引擎重新啟動。關閉開關會暫停引擎。按鍵回呼只做分類和派送。裝置切換時若播放工作已超過 45 毫秒，會略過該次音效。
+
+Keyboard sounds from Mechvibes (https://mechvibes.com) · © Hai Nguyen · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)。錄音經裁切、淡出與音量調整，詳見 [素材說明](Resources/CREDITS.txt)。
 
 ## 隱私
 

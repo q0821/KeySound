@@ -7,6 +7,8 @@ trap 'rm -rf "$stage"' EXIT
 app="$stage/KeyQuack.app"
 mkdir -p "$app/Contents/MacOS" .build/cache
 export CLANG_MODULE_CACHE_PATH="$PWD/.build/cache"
+mkdir -p "$app/Contents/Resources"
+cp Resources/*.pcm Resources/CREDITS.txt "$app/Contents/Resources/"
 cp Info.plist "$app/Contents/"
 plutil -lint Info.plist
 bins=()

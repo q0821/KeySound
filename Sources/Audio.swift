@@ -1,4 +1,5 @@
 import AVFoundation
+import Carbon
 import os
 
 // The audio thread owns the voices. The UI can enqueue a small batch of strikes.
@@ -28,7 +29,8 @@ final class Mixer {
             var voice = voices[i]
             for j in 0..<frames {
                 if voice.finished { break }
-                samples[j] += Float(voice.next())
+                samples[j] += voice.samples[voice.index] * voice.gain
+                voice.index += 1
             }
             voices[i] = voice
         }
@@ -40,39 +42,62 @@ final class Mixer {
     }
 }
 
+// All engine operations run on one worker. The input callback only submits work.
 final class Audio {
-    private let engine = AVAudioEngine()
-    private let mixer = Mixer()
-    private var idle: Timer?
-    private var change: NSObjectProtocol?
-    init() {
-        let format = AVAudioFormat(standardFormatWithSampleRate: Voice.rate, channels: 1)!
-        let node = AVAudioSourceNode(format: format) { [mixer] _, _, count, buffers in
-            guard let data = buffers.pointee.mBuffers.mData else { return noErr }
-            mixer.render(data.assumingMemoryBound(to: Float.self), frames: Int(count))
-            return noErr
-        }
-        engine.attach(node)
-        engine.connect(node, to: engine.mainMixerNode, format: format)
-        engine.prepare()
-        change = NotificationCenter.default.addObserver(forName: .AVAudioEngineConfigurationChange,
-                                                       object: engine, queue: .main) { [weak self] _ in
-            self?.engine.stop()
+    private let queue = DispatchQueue(label: "KeyQuack.playback", qos: .userInteractive)
+    private lazy var output = Output()
+    var report: ((Bool) -> Void)?
+
+    func setActive(_ active: Bool) {
+        queue.async {
+            self.output.active = active
+            if active { self.prepare() } else { self.output.engine.pause() }
         }
     }
-    deinit {
-        idle?.invalidate()
-        if let change { NotificationCenter.default.removeObserver(change) }
+    private func prepare() {
+        do {
+            if !output.engine.isRunning { try output.engine.start() }
+            report?(false)
+        } catch { report?(true) }
     }
-    func play(_ sound: Sound, key: KeySize, up: Bool, volume: Double) throws {
+    func play(_ sound: Sound, key: KeySize, up: Bool, volume: Double, preview: Bool) {
         guard volume > 0, !(up && sound.animal) else { return }
-        if !engine.isRunning { try engine.start() }
-        let variation = sound.animal ? 0.88...1.13 : 0.965...1.035
-        mixer.add(Voice(sound, key: key, up: up, tuning: .random(in: variation),
-                        gain: volume * .random(in: 0.83...1), seed: .random(in: .min ... .max)))
-        idle?.invalidate()
-        let timer = Timer(timeInterval: 6, repeats: false) { [weak self] _ in self?.engine.pause() }
-        idle = timer
-        RunLoop.main.add(timer, forMode: .common)
+        let time = DispatchTime.now().uptimeNanoseconds
+        queue.async {
+            let out = self.output
+            guard preview || (out.active && !IsSecureEventInputEnabled()) else { return }
+            if !out.engine.isRunning { self.prepare() }
+            guard out.engine.isRunning else { return }
+            // Discard stale strikes after a slow device change. Never play a backlog.
+            if !preview && DispatchTime.now().uptimeNanoseconds - time > 45_000_000 { return }
+            let samples = out.bank.clip(sound, key, up, variant: Int.random(in: 0..<4))
+            guard !samples.isEmpty else { self.report?(true); return }
+            out.mixer.add(Voice(samples: samples, gain: Float(volume) * .random(in: 0.9...1)))
+            if !out.active {
+                out.lastPreview = time
+                self.queue.asyncAfter(deadline: .now() + 1) {
+                    if !out.active && out.lastPreview == time { out.engine.pause() }
+                }
+            }
+        }
+    }
+
+    private final class Output {
+        let bank = Bank()
+        let engine = AVAudioEngine()
+        let mixer = Mixer()
+        var active = false
+        var lastPreview: UInt64 = 0
+        init() {
+            let format = AVAudioFormat(standardFormatWithSampleRate: 48000, channels: 1)!
+            let node = AVAudioSourceNode(format: format) { [mixer] _, _, count, buffers in
+                guard let data = buffers.pointee.mBuffers.mData else { return noErr }
+                mixer.render(data.assumingMemoryBound(to: Float.self), frames: Int(count))
+                return noErr
+            }
+            engine.attach(node)
+            engine.connect(node, to: engine.mainMixerNode, format: format)
+            engine.prepare()
+        }
     }
 }
