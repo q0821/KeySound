@@ -1,0 +1,132 @@
+import SwiftUI
+
+final class Model: ObservableObject {
+    private let keys = Keys()
+    private lazy var audio = Audio()
+    private let prefs = UserDefaults.standard
+    @Published private(set) var listening = false
+    @Published private(set) var failed = false
+    @Published private(set) var audioError = false
+    @Published var sound = Sound(rawValue: UserDefaults.standard.string(forKey: "sound") ?? "") ?? .brown {
+        didSet { prefs.set(sound.rawValue, forKey: "sound") }
+    }
+    @Published var volume = UserDefaults.standard.object(forKey: "volume") as? Double ?? 0.42 {
+        didSet { prefs.set(volume, forKey: "volume") }
+    }
+    @Published var enabled = UserDefaults.standard.bool(forKey: "enabled") {
+        didSet {
+            prefs.set(enabled, forKey: "enabled")
+            refresh()
+        }
+    }
+    var onChange: (() -> Void)?
+    init() {
+        keys.strike = { [weak self] key, up in self?.play(key, up: up) }
+    }
+    func refresh() {
+        let allowed = enabled && CGPreflightListenEventAccess()
+        if !allowed { keys.stop() }
+        listening = allowed && keys.start()
+        failed = allowed && !listening
+        onChange?()
+    }
+    func request() {
+        if !CGPreflightListenEventAccess() {
+            _ = CGRequestListenEventAccess()
+            if !CGPreflightListenEventAccess(),
+               let page = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_ListenEvent") {
+                NSWorkspace.shared.open(page)
+            }
+        }
+        refresh()
+    }
+    func play(_ key: KeySize, up: Bool = false) {
+        do {
+            try audio.play(sound, key: key, up: up, volume: volume)
+            if audioError { audioError = false }
+        } catch { audioError = true }
+    }
+    func preview(_ key: KeySize = .normal) {
+        play(key)
+        let choice = sound
+        if !choice.animal {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.078) { [weak self] in
+                if self?.sound == choice { self?.play(key, up: true) }
+            }
+        }
+    }
+}
+
+struct Panel: View {
+    @ObservedObject var model: Model
+    var body: some View {
+        VStack(alignment: .leading, spacing: 15) {
+            HStack(spacing: 10) {
+                Image(systemName: "keyboard.fill").font(.title2)
+                Text("KeyQuack").font(.system(size: 20, weight: .bold, design: .rounded))
+                Spacer()
+                Toggle("打字音效", isOn: $model.enabled).labelsHidden().toggleStyle(.switch)
+                    .accessibilityLabel("打字音效")
+            }
+            if model.enabled && !model.listening {
+                VStack(alignment: .leading, spacing: 8) {
+                    Text(model.failed ? "無法啟動，請結束後重新開啟。" : "開啟「輸入監控」後，打字才會有聲音。")
+                    Text("只在本機播放，不記錄輸入內容。").foregroundStyle(.secondary)
+                    HStack {
+                        Button("開啟輸入監控設定") { model.request() }.buttonStyle(.borderedProminent)
+                        Button("重新檢查") { model.refresh() }
+                    }
+                }.font(.callout)
+            } else {
+                Text(model.listening ? "打字音效已開啟 · 點選下方音效可試聽" : "點選音效試聽，打開右上角開關即可啟用。")
+                    .font(.callout).foregroundStyle(.secondary)
+            }
+            VStack(spacing: 9) {
+                HStack(spacing: 8) {
+                    cap(.red, .red, "輕柔")
+                    cap(.brown, .brown, "沉穩")
+                    cap(.blue, .blue, "清脆")
+                }
+                HStack(spacing: 8) {
+                    cap(.duck, .orange, "嘎嘎")
+                    cap(.frog, .green, "呱呱")
+                }
+            }
+            HStack {
+                Image(systemName: model.volume == 0 ? "speaker.slash" : "speaker.wave.2")
+                Slider(value: $model.volume, in: 0...1, onEditingChanged: { if !$0 { model.preview() } })
+                    .accessibilityLabel("音量")
+                Text(model.volume, format: .percent.precision(.fractionLength(0))).monospacedDigit().frame(width: 42)
+            }
+            if model.audioError { Text("無法播放，請檢查音訊輸出裝置。").foregroundStyle(.red) }
+            Divider()
+            HStack {
+                Button("試按空白鍵") { model.preview(.space) }
+                Button("試按 Enter") { model.preview(.enter) }
+                Spacer()
+                Button("結束") { NSApp.terminate(nil) }.keyboardShortcut("q")
+            }.controlSize(.small)
+        }.padding(18).frame(width: 326)
+    }
+
+    func cap(_ choice: Sound, _ color: Color, _ subtitle: String) -> some View {
+        let selected = choice == model.sound
+        return Button {
+            model.sound = choice
+            model.preview()
+        } label: {
+            VStack(spacing: 5) {
+                HStack(spacing: 5) {
+                    Image(systemName: selected ? "checkmark.circle.fill" : "circle.fill")
+                        .font(.system(size: selected ? 13 : 8)).foregroundStyle(color)
+                    Text(choice.title).font(.headline)
+                }
+                Text(subtitle).font(.caption).foregroundStyle(.secondary)
+            }
+            .frame(maxWidth: .infinity).frame(height: 56)
+            .background(selected ? color.opacity(0.14) : Color.primary.opacity(0.045), in: RoundedRectangle(cornerRadius: 10))
+            .overlay(RoundedRectangle(cornerRadius: 10).stroke(selected ? color : .secondary.opacity(0.22), lineWidth: selected ? 1.6 : 0.7))
+            .contentShape(Rectangle())
+        }.buttonStyle(.plain).accessibilityAddTraits(selected ? .isSelected : [])
+    }
+}
