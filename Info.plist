@@ -8,6 +8,7 @@
 <key>CFBundlePackageType</key><string>APPL</string>
 <key>CFBundleVersion</key><string>6</string>
 <key>CFBundleShortVersionString</key><string>1.2.1</string>
+<key>LSApplicationCategoryType</key><string>public.app-category.utilities</string>
 <key>LSMinimumSystemVersion</key><string>13.0</string>
 <key>NSInputMonitoringUsageDescription</key><string>KeyQuack uses key positions to play sounds while you type in other apps. It never saves what you type.</string>
 </dict></plist>
