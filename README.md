@@ -4,11 +4,11 @@
 
 免費的 macOS 選單列小工具。沒有帳號、廣告、付費解鎖或網路連線。保留原本的輸入法，也不會改動送到其他 App 的按鍵。
 
-[下載 KeyQuack 1.1.1 通用測試版](https://github.com/q0821/KeyQuack/raw/refs/heads/main/downloads/KeyQuack-1.1.1.zip) · Apple Silicon 與 Intel
+[下載 KeyQuack 1.1.2 通用測試版](https://github.com/q0821/KeyQuack/raw/refs/heads/main/downloads/KeyQuack-1.1.2.zip) · Apple Silicon 與 Intel
 
 更新前請先結束舊版。下載版採用本機簽章，尚未公證。若系統阻擋，請參考下方自行編譯說明。
 
-SHA-256 `c68a7e412ac81d9e69887b202ddeaea7a63585f3c25a18fc8e6f26c644b0c491`
+SHA-256 `349582187b5e6f6648e2f3b14c656e7905b864049af60204b90333e01e5d69d9`
 
 ## 開始使用
 
@@ -18,6 +18,12 @@ SHA-256 `c68a7e412ac81d9e69887b202ddeaea7a63585f3c25a18fc8e6f26c644b0c491`
 4. 關閉視窗後仍會在背景執行。點選單列的鍵盤圖示或再次開啟 App，都可以叫回視窗。按「結束」才會完全退出。
 
 建議先把 App 放到固定位置再授權。重新編譯或更換版本後，系統可能要求重新授權。
+
+## 試聽正常，打字卻沒聲音
+
+先看視窗上的狀態。只有顯示「已連線」時才會在其他 App 打字時播放。若顯示「只能試聽」，請先確認系統的輸入監控清單已開啟 KeyQuack，再切回 App 或按「重新檢查」。程式不會定時輪詢權限。
+
+若更新後系統仍顯示已允許，程式卻沒有取得授權，按「顯示 App」確認目前版本的位置。結束程式，於輸入監控清單只移除舊的 KeyQuack 項目，再加入該位置的 App，開啟權限並重新啟動。若使用自己的簽署身分，可在編譯時設定環境變數 `CODE_SIGN_IDENTITY`，每次使用相同的有效簽署身分。
 
 ## 聲音
 

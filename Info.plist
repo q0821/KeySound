@@ -5,8 +5,8 @@
 <key>CFBundleName</key><string>KeyQuack</string>
 <key>CFBundleExecutable</key><string>KeyQuack</string>
 <key>CFBundlePackageType</key><string>APPL</string>
-<key>CFBundleVersion</key><string>3</string>
-<key>CFBundleShortVersionString</key><string>1.1.1</string>
+<key>CFBundleVersion</key><string>4</string>
+<key>CFBundleShortVersionString</key><string>1.1.2</string>
 <key>LSMinimumSystemVersion</key><string>13.0</string>
 <key>NSInputMonitoringUsageDescription</key><string>打字時播放音效。只在本機區分按下、放開和少數特殊鍵，不記錄文字。</string>
 </dict></plist>

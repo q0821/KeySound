@@ -31,8 +31,9 @@ final class Model: ObservableObject {
         if !allowed { keys.stop() }
         let next = allowed && keys.start()
         if next != listening { audio.setActive(next) }
-        listening = next
-        failed = allowed && !listening
+        if listening != next { listening = next }
+        let unavailable = allowed && !next
+        if failed != unavailable { failed = unavailable }
         onChange?()
     }
     func request() {
@@ -72,15 +73,19 @@ struct Panel: View {
             }
             if model.enabled && !model.listening {
                 VStack(alignment: .leading, spacing: 8) {
-                    Text(model.failed ? "無法啟動，請結束後重新開啟。" : "開啟「輸入監控」後，打字才會有聲音。")
+                    Label(model.failed ? "無法啟動監聽，請重新開啟 App" : "尚未取得輸入監控，只能試聽", systemImage: "exclamationmark.triangle.fill")
+                        .foregroundStyle(.orange)
+                    Text("若系統已顯示開啟，請從輸入監控移除舊項目，再加入目前的 KeyQuack。")
+                        .fixedSize(horizontal: false, vertical: true)
                     Text("只在本機播放，不記錄輸入內容。").foregroundStyle(.secondary)
                     HStack {
                         Button("開啟輸入監控設定") { model.request() }.buttonStyle(.borderedProminent)
                         Button("重新檢查") { model.refresh() }
+                        Button("顯示 App") { NSWorkspace.shared.activateFileViewerSelecting([Bundle.main.bundleURL]) }
                     }
                 }.font(.callout)
             } else {
-                Text(model.listening ? "打字音效已開啟 · 點選下方音效可試聽" : "點選音效試聽，打開右上角開關即可啟用。")
+                Text(model.listening ? (model.volume > 0 ? "已連線 · 可切到其他 App 打字" : "已靜音 · 請調高音量") : "點選音效試聽，打開右上角開關即可啟用。")
                     .font(.callout).foregroundStyle(.secondary)
             }
             VStack(spacing: 9) {

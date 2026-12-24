@@ -17,7 +17,7 @@ for arch in ${ARCHS:-$(uname -m)}; do
   bins+=(".build/KeyQuack-$arch")
 done
 xcrun lipo -create "${bins[@]}" -output "$app/Contents/MacOS/KeyQuack"
-codesign --force --sign - "$app"
+codesign --force --sign "${CODE_SIGN_IDENTITY:--}" "$app"
 codesign --verify --strict "$app"
 "$app/Contents/MacOS/KeyQuack" --self-test
 ditto -c -k --keepParent --norsrc "$app" .build/KeyQuack.zip

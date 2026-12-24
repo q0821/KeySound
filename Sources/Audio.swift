@@ -44,7 +44,7 @@ final class Mixer {
 
 // All engine operations run on one worker. The input callback only submits work.
 final class Audio {
-    private let queue = DispatchQueue(label: "KeyQuack.playback", qos: .userInteractive)
+    private let queue = DispatchQueue(label: "KeyQuack.playback", qos: .userInitiated)
     private lazy var output = Output()
     var report: ((Bool) -> Void)?
 

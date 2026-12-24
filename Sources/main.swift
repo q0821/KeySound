@@ -3,13 +3,12 @@ import SwiftUI
 final class Delegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
     private let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
     private let model = Model()
-    private var check: Timer?
     private lazy var window: NSWindow = {
         let controller = NSHostingController(rootView: Panel(model: model).fixedSize())
         controller.sizingOptions = [.preferredContentSize, .intrinsicContentSize]
         let w = NSWindow(contentViewController: controller)
         w.styleMask = [.titled, .closable, .miniaturizable]
-        w.title = "KeyQuack"
+        w.title = "KeyQuack  " + (Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "")
         w.isReleasedWhenClosed = false
         w.collectionBehavior = [.moveToActiveSpace]
         w.delegate = self
@@ -41,17 +40,10 @@ final class Delegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         let symbol = model.listening ? "keyboard.fill" : "keyboard"
         item.button?.image = NSImage(systemSymbolName: symbol, accessibilityDescription: "KeyQuack")
         item.button?.toolTip = model.listening ? "KeyQuack · 打字音效已開啟" : "KeyQuack · 打字音效已關閉"
-        if model.enabled && !model.listening {
-            if check == nil {
-                check = Timer.scheduledTimer(withTimeInterval: 2, repeats: true) { [weak self] _ in
-                    self?.model.refresh()
-                }
-            }
-        } else {
-            check?.invalidate()
-            check = nil
-        }
-        if window.isVisible { window.setContentSize(window.contentView?.fittingSize ?? window.frame.size) }
+        // Never poll TCC. Only refresh after user action or returning from Settings.
+    }
+    func applicationDidBecomeActive(_ notification: Notification) {
+        if model.enabled { model.refresh() }
     }
 
     @objc private func toggle() {
