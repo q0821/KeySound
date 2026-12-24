@@ -10,11 +10,11 @@ Tap a letter and a little dog yaps. Hit Space and a bigger dog answers. Switch t
 
 This free Mac menu bar app also lets you type along with ducks and frogs, play piano on A, S, D, F and G, or enjoy the recorded clicks of Red, Brown and Blue switches.
 
-**[Download KeySound 1.2.2](https://github.com/q0821/KeyQuack/raw/refs/heads/main/downloads/KeySound-1.2.2.zip)** · [Installation and troubleshooting](INSTALL.en.md) · [Audio credits](Resources/en.lproj/CREDITS.txt)
+**[Download KeySound 1.2.3](https://github.com/q0821/KeyQuack/raw/refs/heads/main/downloads/KeySound-1.2.3.zip)** · [Installation and troubleshooting](INSTALL.en.md) · [Audio credits](Resources/en.lproj/CREDITS.txt)
 
 macOS 13 or later · Apple Silicon and Intel · Traditional Chinese and English · Free · Offline
 
-> The eight-sound download is ad hoc signed and has not been notarized by Apple. This project by q0821 was previously called KeyQuack. It is independent of the similarly named Mac App Store app. macOS may ask for Input Monitoring access again after an update.
+> The 1.2.3 download includes eight sound modes, a Developer ID signature and Apple notarization. This project by q0821 was previously called KeyQuack. It is independent of the similarly named Mac App Store app. macOS may ask for Input Monitoring access again after an update.
 
 ## Get started
 

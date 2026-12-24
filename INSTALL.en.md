@@ -1,4 +1,4 @@
-# Install KeySound 1.2.2
+# Install KeySound 1.2.3
 
 [Back to README](README.en.md) · [繁體中文](INSTALL.md)
 
@@ -8,11 +8,11 @@ For Apple Silicon and Intel Macs running macOS 13 or later. You can preview soun
 
 ## 1. Download and install
 
-1. Download [KeySound-1.2.2.zip](https://github.com/q0821/KeyQuack/raw/refs/heads/main/downloads/KeySound-1.2.2.zip). GitHub’s **Code → Download ZIP** contains the source tree.
+1. Download [KeySound-1.2.3.zip](https://github.com/q0821/KeyQuack/raw/refs/heads/main/downloads/KeySound-1.2.3.zip). GitHub’s **Code → Download ZIP** contains the source tree.
 2. If an older copy is running, click the keyboard icon in the menu bar and choose **Quit**. Keep the previous ZIP as a backup if needed. Avoid running two copies.
-3. Double-click the ZIP and drag **KeySound.app** into **Applications** in Finder. Open it there and check that the title reads **KeySound 1.2.2**.
+3. Double-click the ZIP and drag **KeySound.app** into **Applications** in Finder. Open it there and check that the title reads **KeySound 1.2.3**.
 
-**If macOS cannot verify the developer**, this build is ad hoc signed and has not been notarized by Apple. Check the source and file integrity first. Only if you trust this download, follow [Apple’s guidance](https://support.apple.com/en-us/102445) to review **Open Anyway** in **System Settings → Privacy & Security**. Stop if macOS reports malware or damage, or if the checksum differs. Leave system protections enabled.
+The 1.2.3 download is signed with Developer ID and notarized by Apple. macOS may ask you to confirm opening a downloaded app. If it cannot verify the developer, reports damage or the checksum differs, stop and check the download source. Leave system protections enabled.
 
 <details>
 <summary>Check the ZIP’s SHA-256</summary>
@@ -20,10 +20,10 @@ For Apple Silicon and Intel Macs running macOS 13 or later. You can preview soun
 If the ZIP is in Downloads, run this command in Terminal.
 
 ```sh
-shasum -a 256 ~/Downloads/KeySound-1.2.2.zip
+shasum -a 256 ~/Downloads/KeySound-1.2.3.zip
 ```
 
-Expected for 1.2.2 — `fed0d8cb3c981e6fc84a90af587c851dd44e41f988b5cb3c6dbc3000f12acf64`. A match confirms file integrity for this build. It does not replace Apple notarization.
+Expected for 1.2.3 — `93e8b6c49104af5d6c43292bad083472d5f94c5cb8a33596b3bdfb96d0bd3aad`. A match confirms file integrity for this build.
 
 </details>
 

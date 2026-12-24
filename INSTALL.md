@@ -1,4 +1,4 @@
-# 安裝 KeySound 1.2.2
+# 安裝 KeySound 1.2.3
 
 [回到 README](README.md) · [English](INSTALL.en.md)
 
@@ -8,11 +8,11 @@
 
 ## 1. 下載並放到固定位置
 
-1. 從本專案下載 [KeySound-1.2.2.zip](https://github.com/q0821/KeyQuack/raw/refs/heads/main/downloads/KeySound-1.2.2.zip)。GitHub「Code → Download ZIP」提供的是原始碼。
+1. 從本專案下載 [KeySound-1.2.3.zip](https://github.com/q0821/KeyQuack/raw/refs/heads/main/downloads/KeySound-1.2.3.zip)。GitHub「Code → Download ZIP」提供的是原始碼。
 2. 若已在使用舊版，從選單列的鍵盤圖示打開視窗，按「結束」。想保留舊版時，先備份舊的 ZIP，避免同時執行兩份 App。
-3. 連按兩下 ZIP，把 **KeySound.app** 拖進 Finder 的「應用程式」。從該位置開啟，確認視窗標題為 **KeySound 1.2.2**。
+3. 連按兩下 ZIP，把 **KeySound.app** 拖進 Finder 的「應用程式」。從該位置開啟，確認視窗標題為 **KeySound 1.2.3**。
 
-**若 macOS 無法驗證開發者**，這版採本機簽章，尚未經 Apple 公證。先確認來源與檔案完整性。只有在確認信任這份下載時，才依 [Apple 說明](https://support.apple.com/zh-tw/102445)檢視「系統設定 → 隱私權與安全性」中的「強制打開」選項。若顯示惡意軟體、檔案損毀或校驗值不符，請停止安裝。無須關閉系統安全防護。
+1.2.3 下載版已使用 Developer ID 簽署並通過 Apple 公證。首次開啟時，macOS 可能詢問是否打開從網路下載的 App。若無法驗證開發者、檔案損毀或校驗值不符，請停止安裝並重新確認下載來源。請保留系統安全防護。
 
 <details>
 <summary>如何比對 ZIP 的 SHA-256</summary>
@@ -20,10 +20,10 @@
 若 ZIP 存在預設的「下載項目」，請在「終端機」執行以下指令。
 
 ```sh
-shasum -a 256 ~/Downloads/KeySound-1.2.2.zip
+shasum -a 256 ~/Downloads/KeySound-1.2.3.zip
 ```
 
-1.2.2 ZIP 應顯示 `fed0d8cb3c981e6fc84a90af587c851dd44e41f988b5cb3c6dbc3000f12acf64`。相同代表檔案與此版本一致，無法取代 Apple 公證。
+1.2.3 ZIP 應顯示 `93e8b6c49104af5d6c43292bad083472d5f94c5cb8a33596b3bdfb96d0bd3aad`。相同代表檔案與此版本一致。
 
 </details>
 
