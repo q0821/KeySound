@@ -76,64 +76,64 @@ struct Panel: View {
                 Image(systemName: "keyboard.fill").font(.title2)
                 Text("KeyQuack").font(.system(size: 20, weight: .bold, design: .rounded))
                 Spacer()
-                Toggle("打字音效", isOn: $model.enabled).labelsHidden().toggleStyle(.switch)
-                    .accessibilityLabel("打字音效")
+                Toggle(localized("Typing sounds"), isOn: $model.enabled).toggleStyle(.switch)
+                    .accessibilityLabel(Text(localized("Typing sounds")))
             }
             if model.enabled && !model.listening {
                 VStack(alignment: .leading, spacing: 8) {
-                    Label(model.failed ? "無法啟動監聽，請重新開啟 App" : "尚未取得輸入監控，只能試聽", systemImage: "exclamationmark.triangle.fill")
-                        .foregroundStyle(.orange)
-                    Text("授權後請結束並重新開啟。按「顯示 App」可確認要加入的版本。")
+                    Label(model.failed ? localized("Couldn’t start listening. Quit and reopen KeyQuack.") : localized("Preview only · Input Monitoring required"), systemImage: "exclamationmark.triangle.fill")
+                        .foregroundStyle(.orange).fixedSize(horizontal: false, vertical: true)
+                    Text(localized("After granting access, quit and reopen KeyQuack. Use “Show App” to find the correct copy in Finder."))
                         .fixedSize(horizontal: false, vertical: true)
-                    Text("只在本機播放，不記錄輸入內容。").foregroundStyle(.secondary)
+                    Text(localized("Sounds play locally. Keystrokes are never saved.")).foregroundStyle(.secondary)
                     HStack {
-                        Button("開啟輸入監控設定") { model.request() }.buttonStyle(.borderedProminent)
-                        Button("重新檢查") { model.refresh() }
-                        Button("顯示 App") { NSWorkspace.shared.activateFileViewerSelecting([Bundle.main.bundleURL]) }
+                        Button(localized("Open Input Monitoring")) { model.request() }.buttonStyle(.borderedProminent)
+                        Button(localized("Check Again")) { model.refresh() }
+                        Button(localized("Show App")) { NSWorkspace.shared.activateFileViewerSelecting([Bundle.main.bundleURL]) }
                     }
                 }.font(.callout)
             } else {
-                Text(model.listening ? (model.volume > 0 ? "已連線 · 可切到其他 App 打字" : "已靜音 · 請調高音量") : "點選音效試聽，打開右上角開關即可啟用。")
-                    .font(.callout).foregroundStyle(.secondary)
+                Text(model.listening ? (model.volume > 0 ? localized("Connected · Try typing in another app") : localized("Muted · Turn up the volume")) : localized("Pick a sound to preview. Use the switch to enable typing sounds."))
+                    .font(.callout).foregroundStyle(.secondary).fixedSize(horizontal: false, vertical: true)
             }
             VStack(spacing: 9) {
                 HStack(spacing: 8) {
-                    cap(.red, .red, "輕柔")
-                    cap(.brown, .brown, "沉穩")
-                    cap(.blue, .blue, "清脆")
-                    cap(.piano, .indigo, "琴音")
+                    cap(.red, .red, localized("Soft"))
+                    cap(.brown, .brown, localized("Warm"))
+                    cap(.blue, .blue, localized("Clicky"))
+                    cap(.piano, .indigo, localized("Grand"))
                 }
                 if Sound.available.contains(.dog) {
                     HStack(spacing: 8) {
-                        cap(.dog, .orange, "汪汪")
-                        cap(.cat, .purple, "喵喵")
-                        cap(.duck, .yellow, "嘎嘎")
-                        cap(.frog, .green, "呱呱")
+                        cap(.dog, .orange, localized("Woof"))
+                        cap(.cat, .purple, localized("Meow"))
+                        cap(.duck, .yellow, localized("Quack"))
+                        cap(.frog, .green, localized("Ribbit"))
                     }
                 }
             }
             HStack {
                 Image(systemName: model.volume == 0 ? "speaker.slash" : "speaker.wave.2")
                 Slider(value: $model.volume, in: 0...1, onEditingChanged: { if !$0 { model.preview() } })
-                    .accessibilityLabel("音量")
+                    .accessibilityLabel(Text(localized("Volume")))
                 Text(model.volume, format: .percent.precision(.fractionLength(0))).monospacedDigit().frame(width: 42)
             }
-            if model.audioError { Text("無法播放，請檢查音訊輸出裝置。").foregroundStyle(.red) }
+            if model.audioError { Text(localized("Can’t play sounds. Check your audio output device.")).foregroundStyle(.red) }
             Divider()
             HStack {
-                Text("按鍵試聽").font(.headline)
+                Text(localized("Preview keys")).font(.headline)
                 Spacer()
-                Text("不會輸入或刪除文字").foregroundStyle(.secondary).font(.caption)
+                Text(localized("No text is entered or deleted")).foregroundStyle(.secondary).font(.caption)
             }
             HStack {
-                Button("一般鍵") { model.previewSmall() }
-                Button("空白鍵") { model.preview(.space) }
+                Button(localized("Letter")) { model.previewSmall() }
+                Button(localized("Space")) { model.preview(.space) }
                 Button("Enter") { model.preview(.enter) }
                 Button("Backspace") { model.preview(.backspace) }
                 Button("Del") { model.preview(.delete) }
             }.controlSize(.small)
             HStack {
-                Menu("功能鍵") {
+                Menu(localized("Function Keys")) {
                     ForEach(Array(KeySize.codes[62...73].enumerated()), id: \.offset) { i, code in
                         Button("F" + String(i+1)) { model.preview(KeySize(code: Int64(code))) }
                     }
@@ -145,20 +145,19 @@ struct Panel: View {
                     }
                 }.fixedSize()
                 Spacer()
-                Button("音源與授權") { model.showCredits = true }
+                Button(localized("Credits & Licenses")) { model.showCredits = true }
                     .sheet(isPresented: $model.showCredits) {
                         VStack(alignment: .leading, spacing: 12) {
                             ScrollView {
-                                Text(Bundle.main.url(forResource: "CREDITS", withExtension: "txt")
-                                    .flatMap { try? String(contentsOf: $0, encoding: .utf8) } ?? "查無素材說明")
+                                Text(verbatim: licenseText)
                                     .textSelection(.enabled).frame(maxWidth: .infinity, alignment: .leading)
                             }
-                            Button("完成") { model.showCredits = false }.keyboardShortcut(.defaultAction)
+                            Button(localized("Done")) { model.showCredits = false }.keyboardShortcut(.defaultAction)
                         }.padding(20).frame(width: 490, height: 460)
                     }
-                Button("結束") { NSApp.terminate(nil) }.keyboardShortcut("q")
+                Button(localized("Quit")) { NSApp.terminate(nil) }.keyboardShortcut("q")
             }.controlSize(.small)
-        }.padding(20).frame(width: 406)
+        }.padding(20).frame(width: 430)
     }
 
     func cap(_ choice: Sound, _ color: Color, _ subtitle: String) -> some View {

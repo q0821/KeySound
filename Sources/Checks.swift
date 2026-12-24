@@ -2,6 +2,13 @@ import Cocoa
 
 // These synthetic events are only inspected here and are never posted.
 func selfTest() {
+    let lang = Bundle.main.preferredLocalizations.first
+    precondition(lang == "en" || lang == "zh-Hant")
+    let isChinese = lang == "zh-Hant"
+    precondition(Sound.brown.title == (isChinese ? "茶軸" : "Brown"))
+    precondition(licenseText.contains(isChinese ? "機械鍵盤實錄" : "Mechanical switches"))
+    precondition(licenseText.contains("MIT License") && licenseText.contains("CC BY 4.0"))
+    print("PASS", lang ?? "unknown", Sound.brown.title, localized("Open Input Monitoring"), localized("Credits & Licenses"))
     precondition(KeySize.codes.count == 78)
     for (i, code) in KeySize.codes.enumerated() {
         precondition(KeySize(code: Int64(code)).slot == i)

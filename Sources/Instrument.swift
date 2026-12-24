@@ -4,14 +4,14 @@ enum Sound: String, CaseIterable {
     case red, brown, blue, piano, dog, cat, duck, frog
     var title: String {
         switch self {
-        case .red: return "紅軸"
-        case .brown: return "茶軸"
-        case .blue: return "青軸"
-        case .piano: return "鋼琴"
-        case .dog: return "狗狗"
-        case .cat: return "貓咪"
-        case .duck: return "鴨子"
-        case .frog: return "青蛙"
+        case .red: return localized("Red")
+        case .brown: return localized("Brown")
+        case .blue: return localized("Blue")
+        case .piano: return localized("Piano")
+        case .dog: return localized("Dog")
+        case .cat: return localized("Cat")
+        case .duck: return localized("Duck")
+        case .frog: return localized("Frog")
         }
     }
     var mechanical: Bool { [Sound.red, .brown, .blue].contains(self) }

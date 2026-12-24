@@ -1,5 +1,7 @@
 KeyQuack · 音源與授權
 
+下方 MIT 授權僅適用於 KeyQuack 自製程式碼與文件。所有音效另依各自條款處理。
+
 機械鍵盤實錄 · 紅軸 ABS、茶軸 PBT、青軸 PBT
 Keyboard sounds from Mechvibes (https://mechvibes.com)
 Copyright (c) Hai Nguyen. Creative Commons Attribution 4.0 International (CC BY 4.0).
@@ -17,6 +19,7 @@ https://github.com/Tonejs/audio/blob/master/salamander/README
 
 動物叫聲 · 完整下載版
 Generated with ElevenLabs (https://elevenlabs.io)
+https://elevenlabs.io/creative-terms
 狗、貓、鴨子、青蛙的生成音效經挑選、剪輯、調音與混音，整合於免費非商用測試版。未提供獨立音檔或另行散布授權。
 
 以上 CC 授權各自適用於對應音源。列名僅為標示來源，原作者與供應商未為本程式背書。

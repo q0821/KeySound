@@ -1,12 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0"><dict>
+<key>CFBundleDevelopmentRegion</key><string>en</string>
 <key>CFBundleIdentifier</key><string>io.github.q0821.KeyQuack.Mac</string>
 <key>CFBundleName</key><string>KeyQuack</string>
 <key>CFBundleExecutable</key><string>KeyQuack</string>
 <key>CFBundlePackageType</key><string>APPL</string>
-<key>CFBundleVersion</key><string>5</string>
-<key>CFBundleShortVersionString</key><string>1.2.0</string>
+<key>CFBundleVersion</key><string>6</string>
+<key>CFBundleShortVersionString</key><string>1.2.1</string>
 <key>LSMinimumSystemVersion</key><string>13.0</string>
-<key>NSInputMonitoringUsageDescription</key><string>打字時播放音效。只在本機依實體鍵位播放不同聲音，不記錄文字。</string>
+<key>NSInputMonitoringUsageDescription</key><string>KeyQuack uses key positions to play sounds while you type in other apps. It never saves what you type.</string>
 </dict></plist>

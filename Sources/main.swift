@@ -30,16 +30,16 @@ final class Delegate: NSObject, NSApplicationDelegate, NSWindowDelegate {
         let app = NSMenu()
         let root = menu.addItem(withTitle: "KeyQuack", action: nil, keyEquivalent: "")
         root.submenu = app
-        app.addItem(withTitle: "關閉視窗", action: #selector(NSWindow.performClose(_:)), keyEquivalent: "w")
+        app.addItem(withTitle: localized("Close Window"), action: #selector(NSWindow.performClose(_:)), keyEquivalent: "w")
         app.addItem(.separator())
-        app.addItem(withTitle: "結束 KeyQuack", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
+        app.addItem(withTitle: localized("Quit KeyQuack"), action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q")
         NSApp.mainMenu = menu
     }
 
     private func updateIcon() {
         let symbol = model.listening ? "keyboard.fill" : "keyboard"
         item.button?.image = NSImage(systemSymbolName: symbol, accessibilityDescription: "KeyQuack")
-        item.button?.toolTip = model.listening ? "KeyQuack · 打字音效已開啟" : "KeyQuack · 打字音效已關閉"
+        item.button?.toolTip = model.listening ? localized("KeyQuack · Typing sounds on") : localized("KeyQuack · Typing sounds off")
         // Never poll TCC. Only refresh after user action or returning from Settings.
     }
     func applicationDidBecomeActive(_ notification: Notification) {

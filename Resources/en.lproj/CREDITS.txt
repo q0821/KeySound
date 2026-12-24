@@ -1,0 +1,25 @@
+KeyQuack · Credits & Licenses
+
+The MIT license below covers original KeyQuack code and documentation only. All audio is excluded.
+
+Mechanical switches · Red ABS, Brown PBT, Blue PBT
+Keyboard sounds from Mechvibes (https://mechvibes.com)
+Copyright (c) Hai Nguyen. Creative Commons Attribution 4.0 International (CC BY 4.0).
+https://creativecommons.org/licenses/by/4.0/
+https://github.com/hainguyents13/mechvibes/tree/HEAD/soundpacks/keyboard
+https://github.com/hainguyents13/mechvibes/blob/HEAD/soundpacks/LICENSE
+Cherry MX recordings were trimmed into press and release pairs by physical key, converted to 48 kHz mono, levelled, faded and losslessly compressed.
+
+Piano · Salamander Grand Piano V2
+Alexander Holm · Creative Commons Attribution 3.0 Unported (CC BY 3.0).
+https://creativecommons.org/licenses/by/3.0/
+https://github.com/Tonejs/audio/tree/master/salamander
+https://github.com/Tonejs/audio/blob/master/salamander/README
+Thirteen MP3 samples from Tone.js spanning C3 to C6 were converted to 24 kHz mono, trimmed, levelled and losslessly compressed. Notes are transposed, faded and mixed at 48 kHz.
+
+Animal sounds · Full download
+Generated with ElevenLabs (https://elevenlabs.io)
+https://elevenlabs.io/creative-terms
+Dog, cat, duck and frog calls were selected, edited and mixed into the free noncommercial app. No separate license to extract or redistribute them is granted.
+
+Each CC license applies to its respective recordings. No endorsement is implied.
