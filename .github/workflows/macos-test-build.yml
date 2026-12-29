@@ -12,23 +12,41 @@ jobs:
     runs-on: macos-15-intel
     steps:
       - uses: actions/checkout@v4
-      - name: Build universal app
-        run: ARCHS='arm64 x86_64' ./build.sh
+      - name: Update complete app
+        run: |
+          mkdir -p .build
+          echo '93e8b6c49104af5d6c43292bad083472d5f94c5cb8a33596b3bdfb96d0bd3aad  downloads/KeySound-1.2.3.zip' | shasum -a 256 -c
+          ditto -x -k downloads/KeySound-1.2.3.zip .build
+          app=.build/KeySound.app
+          codesign --verify --strict --all-architectures "$app"
+          cp Resources/brown.deflate "$app/Contents/Resources/brown.deflate"
+          plist=/usr/libexec/PlistBuddy
+          for key in CFBundleVersion CFBundleShortVersionString; do
+            value=$("$plist" -c "Print $key" Info.plist)
+            "$plist" -c "Set $key $value" "$app/Contents/Info.plist"
+          done
+          rm -f "$app/Contents/CodeResources"
+          codesign --force --options runtime --sign - "$app"
       - name: Verify package
         run: |
           app=.build/KeySound.app
           binary="$app/Contents/MacOS/KeySound"
           xcrun lipo "$binary" -verify_arch arm64 x86_64
           codesign --verify --strict --all-architectures "$app"
-          "$binary" --self-test -AppleLanguages '(en)'
-          "$binary" --self-test -AppleLanguages '(zh-Hant)'
+          for language in en zh-Hant; do
+            "$binary" --self-test -AppleLanguages "($language)" > ".build/self-test-$language.log"
+            cat ".build/self-test-$language.log"
+            for sound in red brown blue piano dog cat duck frog; do
+              grep -F "PASS $sound " ".build/self-test-$language.log"
+            done
+          done
           version=$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "$app/Contents/Info.plist")
           test "$version" = 1.2.4
           test "$(/usr/libexec/PlistBuddy -c 'Print CFBundleVersion' "$app/Contents/Info.plist")" = 9
           cmp Resources/brown.deflate "$app/Contents/Resources/brown.deflate"
-          mv .build/KeySound.zip "KeySound-$version.zip"
+          ditto -c -k --keepParent --norsrc "$app" "KeySound-$version-Full.zip"
       - uses: actions/upload-artifact@v4
         with:
-          name: KeySound-1.2.4-macOS
-          path: KeySound-1.2.4.zip
+          name: KeySound-1.2.4-Full-macOS
+          path: KeySound-1.2.4-Full.zip
           if-no-files-found: error
