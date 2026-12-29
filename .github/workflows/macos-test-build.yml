@@ -18,7 +18,7 @@ jobs:
         run: |
           app=.build/KeySound.app
           binary="$app/Contents/MacOS/KeySound"
-          xcrun lipo -verify_arch arm64 x86_64 "$binary"
+          xcrun lipo "$binary" -verify_arch arm64 x86_64
           codesign --verify --strict --all-architectures "$app"
           "$binary" --self-test -AppleLanguages '(en)'
           "$binary" --self-test -AppleLanguages '(zh-Hant)'
