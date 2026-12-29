@@ -1,0 +1,34 @@
+name: macOS test build
+
+on:
+  push:
+    branches: [build/keysound-1.2.4]
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: macos-15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build universal app
+        run: ARCHS='arm64 x86_64' ./build.sh
+      - name: Verify package
+        run: |
+          app=.build/KeySound.app
+          binary="$app/Contents/MacOS/KeySound"
+          xcrun lipo -verify_arch arm64 x86_64 "$binary"
+          codesign --verify --strict --all-architectures "$app"
+          "$binary" --self-test -AppleLanguages '(en)'
+          "$binary" --self-test -AppleLanguages '(zh-Hant)'
+          version=$(/usr/libexec/PlistBuddy -c 'Print CFBundleShortVersionString' "$app/Contents/Info.plist")
+          test "$version" = 1.2.4
+          test "$(/usr/libexec/PlistBuddy -c 'Print CFBundleVersion' "$app/Contents/Info.plist")" = 9
+          cmp Resources/brown.deflate "$app/Contents/Resources/brown.deflate"
+          mv .build/KeySound.zip ".build/KeySound-$version.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: KeySound-1.2.4-macOS
+          path: .build/KeySound-1.2.4.zip
+          if-no-files-found: error
