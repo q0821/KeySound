@@ -26,9 +26,9 @@ jobs:
           test "$version" = 1.2.4
           test "$(/usr/libexec/PlistBuddy -c 'Print CFBundleVersion' "$app/Contents/Info.plist")" = 9
           cmp Resources/brown.deflate "$app/Contents/Resources/brown.deflate"
-          mv .build/KeySound.zip ".build/KeySound-$version.zip"
+          mv .build/KeySound.zip "KeySound-$version.zip"
       - uses: actions/upload-artifact@v4
         with:
           name: KeySound-1.2.4-macOS
-          path: .build/KeySound-1.2.4.zip
+          path: KeySound-1.2.4.zip
           if-no-files-found: error
