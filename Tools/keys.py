@@ -18,7 +18,9 @@ for src in ['red','brownpbt','bluepbt']:
     defs=json.loads(Path(src+'.json').read_text())
     bank=array.array('h')
     for key in keys:
-        halves=defs[key]['timing']
+        # The brown Z recording contains an audible scrape. Use the nearby C key.
+        source_key = 'KeyC' if name == 'brown' and key == 'KeyZ' else key
+        halves=defs[source_key]['timing']
         for up,(a,b) in enumerate(halves):
             raw=data[round(a*48):round(b*48)]
             peak=max(map(abs,raw))
